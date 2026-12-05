@@ -670,5 +670,40 @@ document.addEventListener('click',e=>{if(panel?.classList.contains('open')&&!pan
 })();
 </script>
 
+
+<style id="mpy-clap-jarvis-style">
+#mpy-clap-enable{position:fixed;left:16px;bottom:76px;z-index:9998;border:1px solid #e8bd72;background:linear-gradient(120deg,#d4a85e,#f5dfa9);color:#17120a;border-radius:28px;padding:12px 16px;font:800 12px 'DM Sans',sans-serif;box-shadow:0 8px 26px #0009;cursor:pointer}
+#mpy-clap-overlay{position:fixed;inset:0;z-index:10010;background:radial-gradient(circle at center,#38190d 0,#100b0b 48%,#050506 100%);color:#ffe0a1;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px}
+#mpy-clap-overlay.open{display:flex}
+#mpy-clap-overlay .ring{width:min(58vw,260px);aspect-ratio:1;border:2px solid #ff9b42;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 25px #ff6a00aa,inset 0 0 35px #ff6a0044;animation:mpyPulse 2s ease-in-out infinite}
+#mpy-clap-overlay .core{font:800 34px 'Playfair Display',serif;color:#ffd18b;text-shadow:0 0 22px #ff7b22}
+#mpy-clap-overlay h2{font:800 28px 'Playfair Display',serif;margin:25px 0 8px}
+#mpy-clap-overlay p{color:#d5bda0;max-width:420px;line-height:1.7}
+#mpy-clap-overlay button{margin:8px;border:1px solid #e8bd72;border-radius:24px;padding:12px 18px;background:#21150e;color:#ffe0a1;font-weight:800}
+@keyframes mpyPulse{50%{transform:scale(1.045);box-shadow:0 0 55px #ff6a00dd,inset 0 0 50px #ff6a0077}}
+@media(prefers-reduced-motion:reduce){#mpy-clap-overlay .ring{animation:none}}
+</style>
+
+<button id="mpy-clap-enable" type="button">👏 CLAP TO OPEN JARVIS</button>
+<div id="mpy-clap-overlay" role="dialog" aria-modal="true" aria-label="JARVIS activated">
+ <div class="ring"><div class="core">J.A.R.V.I.S</div></div>
+ <h2>JARVIS ACTIVATED</h2><p id="mpy-clap-status">दो ताली से JARVIS खुल गया।</p>
+ <div><button id="mpy-clap-pc" type="button">Windows PC JARVIS खोलें</button><button id="mpy-clap-close" type="button">बंद करें</button></div>
+ <p style="font-size:11px">पहली बार Windows PC पर protocol installer चलाना ज़रूरी है।</p>
+</div>
+
+<script id="mpy-clap-jarvis">
+(()=>{const enable=document.getElementById('mpy-clap-enable'),overlay=document.getElementById('mpy-clap-overlay'),status=document.getElementById('mpy-clap-status'),pc=document.getElementById('mpy-clap-pc'),close=document.getElementById('mpy-clap-close');if(!enable||!overlay)return;
+let stream=null,ctx=null,source=null,analyser=null,raf=0,lastClap=0,armed=false,noiseFloor=.012;
+function showJarvis(){overlay.classList.add('open');status.textContent='दो ताली मिलीं! JARVIS सक्रिय है।';}
+function openDesktop(){location.href='jarvis://open';status.textContent='Windows JARVIS खोलने का अनुरोध भेजा गया। अगर कुछ न खुले, PC पर installer चलाएँ।';}
+pc.addEventListener('click',openDesktop);close.addEventListener('click',()=>overlay.classList.remove('open'));
+enable.addEventListener('click',async()=>{if(armed){armed=false;cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());ctx?.close();enable.textContent='👏 CLAP TO OPEN JARVIS';return;}
+try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});ctx=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();source=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();analyser.fftSize=1024;source.connect(analyser);const data=new Float32Array(analyser.fftSize);armed=true;lastClap=0;enable.textContent='🎙️ Clap listening · Tap to stop';status.textContent='सुन रहा हूँ… दो बार ताली बजाएँ।';const loop=()=>{if(!armed)return;analyser.getFloatTimeDomainData(data);let sum=0,peak=0;for(let i=0;i<data.length;i++){const v=Math.abs(data[i]);sum+=v*v;if(v>peak)peak=v;}const rms=Math.sqrt(sum/data.length);const now=performance.now();if(rms>Math.max(.075,noiseFloor*4.8)&&peak>.22&&now-lastClap>180){if(lastClap&&now-lastClap<1050){armed=false;cancelAnimationFrame(raf);stream.getTracks().forEach(t=>t.stop());showJarvis();}else{lastClap=now;status.textContent='पहली ताली मिली… दूसरी ताली बजाएँ!';}}else if(!lastClap||now-lastClap>1300)noiseFloor=noiseFloor*.98+rms*.02;raf=requestAnimationFrame(loop);};loop();}
+catch(e){status.textContent='माइक्रोफोन की अनुमति दें और HTTPS पेज पर फिर कोशिश करें।';enable.textContent='👏 माइक्रोफोन चालू करें';}
+});
+})();
+</script>
+
 </body>
 </html>
