@@ -133,9 +133,27 @@ main,.shell,header,footer{position:relative;z-index:1}
 @keyframes dataBlink{0%,100%{opacity:.35}50%{opacity:.95}}
 @media(max-width:760px){.holo-field{inset:-10px}.holo-data{font-size:7px}.data-a{right:-3%}.data-c{left:-2%}.holo-ring{opacity:.8}}
 @media(prefers-reduced-motion:reduce){.holo-field *,.profile-photo{animation:none!important}}
+
+/* CINEMATIC JARVIS HUD UPGRADE */
+:root{--hud-red:#ff3b22;--hud-amber:#ff9b32;--hud-gold:#ffd36a}
+body{position:relative;isolation:isolate}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(rgba(255,87,35,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,87,35,.045) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 92%);animation:hudGrid 18s linear infinite}
+body:after{content:"";position:fixed;left:0;right:0;top:-25%;height:22%;z-index:5;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,75,35,.075),transparent);animation:hudScan 8s linear infinite}
+header,main,footer{position:relative;z-index:1}
+.hud-frame{position:fixed;inset:14px;z-index:6;pointer-events:none;border:1px solid rgba(255,112,55,.19);clip-path:polygon(0 0,18% 0,18% 1px,82% 1px,82% 0,100% 0,100% 22%,calc(100% - 1px) 22%,calc(100% - 1px) 78%,100% 78%,100% 100%,82% 100%,82% calc(100% - 1px),18% calc(100% - 1px),18% 100%,0 100%,0 78%,1px 78%,1px 22%,0 22%)}
+.hud-frame:before,.hud-frame:after{content:"";position:absolute;width:90px;height:2px;background:linear-gradient(90deg,var(--hud-red),transparent);box-shadow:0 0 14px var(--hud-red)}
+.hud-frame:before{top:0;left:0}.hud-frame:after{bottom:0;right:0;transform:rotate(180deg)}
+.hud-readout{position:fixed;z-index:6;pointer-events:none;left:28px;bottom:27px;color:rgba(255,174,112,.62);font:10px/1.6 ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase}
+.hud-readout b{color:#ff8a49;font-weight:600}
+@keyframes hudScan{0%{transform:translateY(0)}100%{transform:translateY(620%)}}
+@keyframes hudGrid{to{background-position:42px 42px}}
+@media(max-width:640px){.hud-frame{inset:7px}.hud-readout{left:14px;bottom:12px;font-size:8px;letter-spacing:1px}body:before{background-size:30px 30px}}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
 </style>
 </head>
 <body>
+<div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
+
 <header><div class="shell" style="display:flex;align-items:center;justify-content:space-between"><a class="logo" href="#home">MR. PERFECT <b>YADAV</b></a><button class="menu" id="menu" aria-label="Open menu">☰</button><nav id="nav"><a class="active" href="#home">Home</a><a href="#about">Introduction</a><a href="#social">Social Pages</a><a href="#music">Music Bot</a></nav></div></header>
 <main class="shell">
 <section class="hero" id="home">
