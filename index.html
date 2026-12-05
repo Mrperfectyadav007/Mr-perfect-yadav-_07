@@ -240,6 +240,25 @@ button:focus-visible,.btn:focus-visible{outline:2px solid #ffe3a0!important;outl
 @media(max-width:760px){#social .social{min-height:275px}#social .social:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){#social .social,#social .social .icon{transition:none}}
 
+ 
+/* SOCIAL HUB PRO — responsive glass dashboard */
+#social .social-hub-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 24px;margin:0 0 22px;border:1px solid #ff9b324d;border-radius:22px;background:linear-gradient(110deg,#321b16dd,#141319ee 65%,#102332dd);box-shadow:0 18px 38px #0008,inset 0 1px #ffffff18}
+#social .social-hub-bar>div{display:grid;gap:6px}
+#social .hub-live{display:flex;align-items:center;gap:8px;color:#ffbd76;font:800 9px ui-monospace,monospace;letter-spacing:2px}
+#social .hub-live i{width:7px;height:7px;border-radius:50%;background:#61e6a4;box-shadow:0 0 12px #61e6a4}
+#social .social-hub-bar strong{font:700 23px 'Playfair Display',serif;color:#fff0d0}
+#social .social-hub-bar small{color:#c5bbc0;font-size:12px}
+#social .hub-share{min-height:44px;padding:0 17px;border:1px solid #ffca7c!important;border-radius:13px!important;background:linear-gradient(135deg,#ffbd63,#e94b2e)!important;color:#230d07!important;font-size:10px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+#social .social-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px;padding:15px 17px;border:1px solid #ffffff18;border-radius:18px;background:#ffffff06}
+#social .social-tools>span{margin-right:auto;color:#ffbd76;font:800 9px ui-monospace,monospace;letter-spacing:1.7px}
+#social .social-tools button{min-height:36px;padding:0 12px;border:1px solid #ffffff2b!important;border-radius:10px!important;background:#ffffff0c!important;color:#eee!important;font-size:9px;letter-spacing:.7px;box-shadow:none!important}
+#social .social-tools button:hover{border-color:#ffb85c!important;background:#ff9b3222!important;transform:translateY(-2px)!important}
+#social .social-tools em{flex-basis:100%;min-height:14px;color:#7de6ad;font-size:11px;font-style:normal}
+#social .social{min-height:320px}
+#social .social:focus-visible{outline:2px solid #ffe2a0;outline-offset:5px}
+@media(max-width:760px){#social .social-hub-bar{align-items:flex-start;flex-direction:column;padding:19px}.hub-share{width:100%}#social .social-tools{align-items:stretch}#social .social-tools>span{flex-basis:100%}#social .social-tools button{flex:1 1 100%;min-height:42px}#social .social-tools em{min-height:18px}}
+@media(prefers-reduced-motion:reduce){#social .hub-live i{box-shadow:none}}
+
 </style>
 
 <style id="mpy-advanced-layer">
@@ -275,11 +294,12 @@ a,button,input,textarea,select{ -webkit-tap-highlight-color:transparent }
 <a class="social" href="./music.html"><div><div class="icon">♫</div><h3>Music Player</h3><p>अपना Music Player खोलें और संगीत का आनंद लें।</p></div><div class="go">OPEN MUSIC PLAYER ↗</div></a>
 </div></section>
 <section class="content" id="about"><div class="section-head"><div><div class="eyebrow">A little introduction</div><h2>मेरी पहचान</h2></div><p>एक छोटी-सी झलक — मेरी सोच, मेरी रुचियाँ और मेरी डिजिटल दुनिया।</p></div><div class="about-grid"><article class="card"><div class="quote">“सपने बड़े रखो, मेहनत रोज़ करो और अपनी पहचान खुद बनाओ।”</div></article><article class="card"><h3>नमस्ते, मैं MR. PERFECT YADAV हूँ।</h3><p>मुझे नई चीज़ें सीखना, तकनीक के साथ प्रयोग करना और डिजिटल दुनिया में कुछ नया बनाना पसंद है। यह वेबसाइट मेरे परिचय और मेरे सभी आधिकारिक ऑनलाइन पेजों का एक ही स्थान है। आप यहाँ से सीधे मुझसे और मेरी कम्युनिटी से जुड़ सकते हैं।</p></article></div></section>
-<section class="content" id="social"><div class="section-head"><div><div class="eyebrow">Find me online</div><h2>मेरे सोशल पेज</h2></div><p>मेरे साथ जुड़े रहें — अपडेट्स, पोस्ट और कम्युनिटी के लिए आधिकारिक लिंक।</p></div><div class="social-grid">
+<section class="content" id="social"><div class="section-head"><div><div class="eyebrow">Find me online</div><h2>मेरे सोशल पेज</h2></div><p>मेरे साथ जुड़े रहें — अपडेट्स, पोस्ट और कम्युनिटी के लिए आधिकारिक लिंक।</p></div><div class="social-hub-bar"><div><span class="hub-live"><i></i> OFFICIAL SOCIAL HUB</span><strong>एक टैप में जुड़ें</strong><small>मेरे सभी असली सोशल लिंक एक ही जगह।</small></div><button class="hub-share" type="button" id="socialShare">↗ SHARE THIS PAGE</button></div>
+<div class="social-grid">
 <a class="social social-instagram" href="https://instagram.com/mr_perfect_yadav_07" target="_blank" rel="noopener noreferrer"><div class="social-top"><span class="social-kicker">PHOTO • REELS • UPDATES</span><span class="social-arrow">↗</span></div><div><div class="icon">◎</div><h3>Instagram</h3><p>@mr_perfect_yadav_07</p><span class="social-desc">मेरी पोस्ट, रील्स और खास अपडेट्स से जुड़े रहें।</span></div><div class="go">FOLLOW PROFILE <span>↗</span></div></a>
 <a class="social social-telegram" href="https://t.me/MR_PERFECT_YADAV" target="_blank" rel="noopener noreferrer"><div class="social-top"><span class="social-kicker">PERSONAL • CONNECT</span><span class="social-arrow">↗</span></div><div><div class="icon">➤</div><h3>Telegram</h3><p>@MR_PERFECT_YADAV</p><span class="social-desc">सीधे संपर्क में रहें और मेरे अपडेट्स पाएँ।</span></div><div class="go">OPEN TELEGRAM <span>↗</span></div></a>
 <a class="social social-channel" href="https://t.me/RADHEY_RADHEY_07" target="_blank" rel="noopener noreferrer"><div class="social-top"><span class="social-kicker">RADHE RADHE • COMMUNITY</span><span class="social-arrow">↗</span></div><div><div class="icon">✦</div><h3>Telegram Channel</h3><p>@RADHEY_RADHEY_07</p><span class="social-desc">कम्युनिटी की पोस्ट, घोषणाएँ और नए अपडेट्स।</span></div><div class="go">JOIN CHANNEL <span>↗</span></div></a>
-</div></section>
+</div><div class="social-tools"><span>QUICK ACTIONS</span><button type="button" data-copy="@mr_perfect_yadav_07">COPY INSTAGRAM ID</button><button type="button" data-copy="@MR_PERFECT_YADAV">COPY TELEGRAM ID</button><button type="button" data-copy="https://t.me/RADHEY_RADHEY_07">COPY CHANNEL LINK</button><em id="socialFeedback" aria-live="polite"></em></div></section>
 <section class="content" id="music"><div class="section-head"><div><div class="eyebrow">Listen • Enjoy • Repeat</div><h2>Music Bot</h2></div><p>संगीत का मज़ा अब Telegram पर। अपने Music Bot को खोलें और शुरुआत करें।</p></div><div class="music"><div><div class="eyebrow">MR. PERFECT YADAV MUSIC BOT</div><h3>आपका म्यूज़िक, आपकी दुनिया।</h3><p>मेरे Telegram Music Bot से जुड़ें। बॉट खोलने के लिए नीचे दिए गए बटन पर टैप करें।</p><div class="actions"><a class="btn gold" href="https://t.me/Mr_perfect_yadav_07robot" target="_blank" rel="noopener noreferrer">🎵 Open Music Bot ↗</a></div></div><div class="music-icon">♫</div></div></section>
 </main>
 <footer><div class="shell foot"><span>© <span id="year"></span> <b>MR. PERFECT YADAV</b>. All rights reserved.</span><span>राधे राधे ❤️</span></div></footer>
@@ -303,6 +323,20 @@ const ambient=document.createElement('div');ambient.className='ambient';scene.ap
 for(let i=0;i<30;i++){const d=document.createElement('i');d.className='dust';d.style.left=(Math.random()*100)+'%';d.style.top=(Math.random()*100)+'%';d.style.setProperty('--dur',(12+Math.random()*20)+'s');d.style.setProperty('--delay',(-Math.random()*28)+'s');d.style.setProperty('--drift',((Math.random()-.5)*160)+'px');scene.appendChild(d)}
 document.querySelectorAll('.hero>div,.content .section-head,.content .card,.content .social,.content .music').forEach(el=>el.classList.add('reveal'));
 if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
+
+
+// Social hub: native share with safe clipboard fallback
+const socialFeedback=document.getElementById('socialFeedback');
+document.getElementById('socialShare')?.addEventListener('click',async()=>{
+ const payload={title:'MR. PERFECT YADAV — Social Hub',text:'मेरे official social pages से जुड़ें।',url:location.href.split('#')[0]+'#social'};
+ try{if(navigator.share){await navigator.share(payload);if(socialFeedback)socialFeedback.textContent='Share sheet opened.'}
+ else{await navigator.clipboard.writeText(payload.url);if(socialFeedback)socialFeedback.textContent='Social page link copied!'}}
+ catch(e){if(e.name!=='AbortError'&&socialFeedback)socialFeedback.textContent='Share नहीं हो पाया। लिंक कॉपी करने के लिए नीचे के बटन इस्तेमाल करें।'}
+});
+document.querySelectorAll('#social [data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(btn.dataset.copy);if(socialFeedback)socialFeedback.textContent='Copied: '+btn.dataset.copy}
+ catch(e){if(socialFeedback)socialFeedback.textContent='Copy उपलब्ध नहीं हुआ — '+btn.dataset.copy}
+}));
 
 </script>
 <div id="mpy-progress" aria-hidden="true"></div><button id="mpy-top" type="button" aria-label="ऊपर जाएँ" title="Back to top">↑</button>
