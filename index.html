@@ -149,6 +149,38 @@ header,main,footer{position:relative;z-index:1}
 @keyframes hudGrid{to{background-position:42px 42px}}
 @media(max-width:640px){.hud-frame{inset:7px}.hud-readout{left:14px;bottom:12px;font-size:8px;letter-spacing:1px}body:before{background-size:30px 30px}}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
+
+/* PREMIUM 3D NEON ACTION BUTTONS */
+:root{--btn-red:#ff452d;--btn-orange:#ff963d;--btn-gold:#ffe09a}
+.btn,button,[role="button"],input[type="button"],input[type="submit"]{
+ position:relative;isolation:isolate;overflow:hidden;cursor:pointer;
+ border:1px solid rgba(255,174,91,.72)!important;border-radius:15px!important;
+ background:linear-gradient(135deg,#ffbd63 0%,#ff7a35 48%,#b92720 100%)!important;
+ color:#1b0c07!important;font-weight:800!important;letter-spacing:.35px;
+ text-shadow:0 1px rgba(255,255,255,.25);
+ box-shadow:0 5px 0 #762319,0 9px 22px rgba(255,75,34,.24),inset 0 1px 1px #fff9,inset 0 -3px 8px #6e170e55!important;
+ transition:transform .22s ease,box-shadow .22s ease,filter .22s ease!important;
+}
+.btn:before,button:before,[role="button"]:before,input[type="button"]:before,input[type="submit"]:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.48) 48%,transparent 72%);
+ transform:translateX(-130%);transition:transform .55s ease;
+}
+.btn:hover,button:hover,[role="button"]:hover,input[type="button"]:hover,input[type="submit"]:hover{
+ transform:translateY(-4px) scale(1.025)!important;filter:saturate(1.18) brightness(1.08);
+ box-shadow:0 8px 0 #762319,0 16px 32px rgba(255,75,34,.36),0 0 22px rgba(255,164,67,.3),inset 0 1px 1px #fff!important;
+}
+.btn:hover:before,button:hover:before,[role="button"]:hover:before,input[type="button"]:hover:before,input[type="submit"]:hover:before{transform:translateX(130%)}
+.btn:active,button:active,[role="button"]:active,input[type="button"]:active,input[type="submit"]:active{
+ transform:translateY(3px) scale(.985)!important;box-shadow:0 2px 0 #762319,0 5px 12px #0008!important;
+}
+.btn.gold{background:linear-gradient(135deg,#fff0b9,#ffb64e 48%,#f15a32)!important;color:#271006!important}
+.btn:not(.gold){background:linear-gradient(135deg,#ff7548,#d52c27 70%,#851b25)!important;color:#fff4df!important;border-color:#ff9a66!important;text-shadow:0 1px 3px #64140e}
+button:disabled,.btn[aria-disabled="true"]{opacity:.48;cursor:not-allowed;filter:grayscale(.5)}
+button:focus-visible,.btn:focus-visible{outline:2px solid #ffe3a0!important;outline-offset:4px}
+.menu{border-radius:12px!important}
+@media(prefers-reduced-motion:reduce){.btn,button{transition:none!important}}
+
 </style>
 </head>
 <body>
