@@ -450,6 +450,61 @@ footer{border-color:#ffb45a28!important;background:linear-gradient(180deg,transp
 @media(prefers-reduced-motion:reduce){.halo{animation:none!important}.scene3d:before,.scene3d:after,.ambient,.dust{animation:none!important}}
 </style>
 
+
+<style id="mpy-cyber-hack-buttons">
+/* Cyber terminal / futuristic action controls */
+:root{--cyber:#49f6c7;--cyber2:#19b7ff;--cyberglow:rgba(55,245,202,.32)}
+a.btn,button,.hub-share,.social-tools button,.menu,#mpy-top{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(73,246,199,.62)!important;
+ border-radius:12px!important;
+ background:linear-gradient(135deg,rgba(5,30,34,.96),rgba(8,22,35,.96) 55%,rgba(12,16,29,.98))!important;
+ color:#bffff0!important;
+ text-transform:uppercase;letter-spacing:1.1px;
+ box-shadow:inset 0 0 0 1px rgba(73,246,199,.08),0 0 15px rgba(25,220,185,.12),0 8px 22px #0009!important;
+ text-shadow:0 0 10px rgba(73,246,199,.35);
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+a.btn:before,button:before,.hub-share:before,.social-tools button:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(73,246,199,.045) 6px,transparent 7px);
+ opacity:.7
+}
+a.btn:after,button:after,.hub-share:after,.social-tools button:after{
+ content:"";position:absolute;top:-130%;left:-45%;width:35%;height:360%;
+ transform:rotate(28deg);pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(150,255,233,.24),transparent);
+ transition:left .55s ease
+}
+a.btn:hover,button:hover,.hub-share:hover,.social-tools button:hover,#mpy-top:hover{
+ transform:translateY(-3px);border-color:#a4ffe9!important;
+ box-shadow:inset 0 0 18px rgba(73,246,199,.12),0 0 9px rgba(73,246,199,.55),0 0 28px rgba(25,183,255,.25),0 12px 28px #000b!important;
+ filter:brightness(1.13)
+}
+a.btn:hover:after,button:hover:after,.hub-share:hover:after,.social-tools button:hover:after{left:125%}
+a.btn:active,button:active,.hub-share:active,.social-tools button:active{transform:translateY(1px) scale(.985)}
+a.btn.gold{
+ background:linear-gradient(120deg,#063c39,#07516a 55%,#10243f)!important;
+ color:#c8fff1!important;border-color:#59ffcf!important;
+ box-shadow:inset 0 0 18px rgba(73,246,199,.16),0 0 22px rgba(73,246,199,.18),0 8px 0 #062b32!important
+}
+a.btn.gold:hover{box-shadow:inset 0 0 24px rgba(73,246,199,.2),0 0 12px #49f6c7,0 0 34px rgba(25,183,255,.35)!important}
+nav a{position:relative;border:1px solid transparent!important}
+nav a:hover,nav a.active{border-color:rgba(73,246,199,.42)!important;color:#bffff0!important;background:linear-gradient(120deg,rgba(7,65,62,.55),rgba(7,35,57,.72))!important;box-shadow:0 0 18px rgba(73,246,199,.14)}
+.social .go{color:#79ffdb!important;text-shadow:0 0 12px rgba(73,246,199,.35)}
+.social:hover .go{letter-spacing:1.7px}
+.menu{color:#bffff0!important}
+#mpy-top{border-radius:50%!important}
+@media(max-width:760px){
+ a.btn,button,.hub-share,.social-tools button{min-height:46px}
+ a.btn:hover,button:hover,.hub-share:hover,.social-tools button:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ a.btn,button,.hub-share,.social-tools button{transition:none}
+ a.btn:after,button:after,.hub-share:after,.social-tools button:after{display:none}
+}
+</style>
+
 </head>
 <body>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
