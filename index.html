@@ -52,6 +52,29 @@ section.content{transform-style:preserve-3d}
 @media(max-width:760px){.hero>div:first-child{transform:none}.card,.social,.music{transform:none!important}.halo{transform:none!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* Advanced cinematic 3D atmosphere */
+.scene3d{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;perspective:900px}
+.scene3d:before{content:"";position:absolute;inset:-35%;background:repeating-linear-gradient(90deg,transparent 0 79px,#d9b46b0a 80px),repeating-linear-gradient(0deg,transparent 0 79px,#d9b46b0a 80px);transform:rotateX(64deg) translateY(22%);transform-origin:center bottom;mask-image:linear-gradient(transparent 8%,#000 48%,transparent 92%);animation:gridDrift 24s linear infinite}
+.scene3d:after{content:"";position:absolute;width:42vw;height:42vw;min-width:300px;min-height:300px;left:-16vw;top:18vh;border-radius:50%;background:radial-gradient(circle,#c7953c18,transparent 68%);filter:blur(10px);animation:ambientFloat 13s ease-in-out infinite alternate}
+.ambient{position:absolute;width:34vw;height:34vw;min-width:260px;min-height:260px;right:-12vw;top:48vh;border-radius:50%;background:radial-gradient(circle,#9c6a2718,transparent 68%);filter:blur(12px);animation:ambientFloat 16s ease-in-out infinite alternate-reverse}
+.dust{position:absolute;width:3px;height:3px;border-radius:50%;background:#f1d79e;box-shadow:0 0 12px 2px #d9b46b88;opacity:.45;animation:dustRise var(--dur) linear infinite;animation-delay:var(--delay)}
+@keyframes gridDrift{to{background-position:0 160px,160px 0}}
+@keyframes ambientFloat{to{transform:translate3d(7vw,-5vh,80px) scale(1.16)}}
+@keyframes dustRise{from{transform:translate3d(0,20vh,-100px);opacity:0}15%{opacity:.55}85%{opacity:.35}to{transform:translate3d(var(--drift),-110vh,120px);opacity:0}}
+.hero .eyebrow,.section-head .eyebrow{ text-shadow:0 0 18px #d9b46b55 }
+.hero h1 span{display:inline-block;filter:drop-shadow(0 12px 22px #c99b3b25)}
+.halo{animation:haloFloat 7s ease-in-out infinite}
+@keyframes haloFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.halo:before{box-shadow:0 0 32px #d9b46b12,inset 0 0 28px #d9b46b0b}
+.halo:after{animation:spin 34s linear infinite}
+.social,.card,.music{backface-visibility:hidden}
+.social:after,.card:after{content:"";position:absolute;inset:1px;border-radius:inherit;border:1px solid #ffffff08;transform:translateZ(-8px);pointer-events:none}
+.reveal{opacity:0;transform:translateY(32px) rotateX(5deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0) rotateX(0)}
+@media(max-width:760px){.scene3d:before{opacity:.35}.dust{opacity:.2}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.scene3d:before,.scene3d:after,.ambient,.dust,.halo{animation:none!important}.reveal{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -82,6 +105,14 @@ document.querySelectorAll('.card,.social,.music,.halo').forEach(el=>{
   });
   el.addEventListener('pointerleave',()=>{el.style.transform=''});
 });
+
+
+// Cinematic depth: floating particles, reveal-on-scroll and gentle parallax
+const scene=document.createElement('div');scene.className='scene3d';scene.setAttribute('aria-hidden','true');
+const ambient=document.createElement('div');ambient.className='ambient';scene.appendChild(ambient);document.body.prepend(scene);
+for(let i=0;i<30;i++){const d=document.createElement('i');d.className='dust';d.style.left=(Math.random()*100)+'%';d.style.top=(Math.random()*100)+'%';d.style.setProperty('--dur',(12+Math.random()*20)+'s');d.style.setProperty('--delay',(-Math.random()*28)+'s');d.style.setProperty('--drift',((Math.random()-.5)*160)+'px');scene.appendChild(d)}
+document.querySelectorAll('.hero>div,.content .section-head,.content .card,.content .social,.content .music').forEach(el=>el.classList.add('reveal'));
+if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
 
 </script>
 </body>
