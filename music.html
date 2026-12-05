@@ -151,6 +151,16 @@ header{max-width:760px;margin:auto}main{padding-bottom:20px}.tabs{position:stick
 <label class="upload" for="localFiles">＋ Choose MP3 files</label><input id="localFiles" type="file" accept="audio/*,.mp3" multiple>
 <div id="localList" class="panel"><p class="note">Abhi koi local song select nahi kiya gaya.</p></div>
 </section>
+
+<section class="panel" id="youtube-download">
+<h2>YouTube Download</h2>
+<p class="sub">Apne ya download ki permission wale YouTube content ke liye MP3 / MP4</p>
+<input id="ytLink" type="url" placeholder="YouTube video link paste karein" style="width:100%;background:#18231b;border:1px solid #76502e;color:white;padding:14px;border-radius:14px;margin:8px 0">
+<input id="downloadApi" type="url" placeholder="Vercel API URL (deployment ke baad)" style="width:100%;background:#18231b;border:1px solid #76502e;color:white;padding:12px;border-radius:14px;margin:4px 0 10px">
+<div class="row" style="flex-wrap:wrap"><button class="primary" id="downloadMp3" type="button">↓ Download MP3</button><button id="downloadMp4" type="button">↓ Download MP4</button></div>
+<p class="note" id="downloadStatus">Backend deploy karne ke baad uska /api/download URL yahan save karein. API key server par private rahegi.</p>
+</section>
+
 <p class="note">Online playback ke liye internet zaroori hai. Local MP3 files aapke phone par hi rehti hain. Sirf wahi audio stream karein jiske liye aapke paas sunne ka adhikar ho.</p>
 </main>
 <div id="now"><div class="nowinner"><div class="row"><div class="cover">♫</div><div class="info"><b id="trackTitle">No song selected</b><small id="trackArtist">Choose online music or local MP3</small></div></div><audio id="audio" preload="metadata"></audio><input class="progress" id="seek" type="range" min="0" max="100" value="0"><div class="time"><span id="elapsed">0:00</span><span id="duration">0:00</span></div><div class="controls"><button id="back" aria-label="Previous track" title="Previous">⏮</button><button class="play" id="toggle" aria-label="Play">▶</button><button id="forward" aria-label="Next track" title="Next">⏭</button></div><div class="player-extras"><button id="shuffle" type="button" aria-pressed="false">⤨ Shuffle OFF</button><button id="repeat" type="button" aria-pressed="false">↻ Repeat OFF</button><label>VOL <input id="volume" type="range" min="0" max="1" step=".01" value="1"></label><label>SPEED <select id="speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value=".75">0.75×</option></select></label></div><div class="player-status"><span id="queueStatus">QUEUE · 0 TRACKS</span><button id="clearQueue" type="button">CLEAR QUEUE</button></div></div></div>
@@ -169,6 +179,16 @@ audio.onplay=()=>$('toggle').textContent='Ⅱ';audio.onpause=()=>$('toggle').tex
 $('seek').oninput=()=>{if(audio.duration)audio.currentTime=audio.duration*Number($('seek').value)/100};
 $('back').onclick=()=>{if(audio.src)audio.currentTime=0};$('forward').onclick=()=>{if(index>=0&&index<playlist.length-1){index++;playTrack(playlist[index])}};audio.onended=()=>{if(index>=0&&index<playlist.length-1){index++;playTrack(playlist[index])}else $('toggle').textContent='▶'};
 </script><div id="mpy-progress" aria-hidden="true"></div><button id="mpy-top" type="button" aria-label="ऊपर जाएँ" title="Back to top">↑</button>
+
+<script id="youtube-download-ui">
+(()=>{const $=id=>document.getElementById(id);const api=$('downloadApi'),link=$('ytLink'),status=$('downloadStatus');if(!api||!link)return;
+api.value=localStorage.getItem('mpyDownloadApi')||'';
+api.addEventListener('change',()=>localStorage.setItem('mpyDownloadApi',api.value.trim()));
+function start(type){const base=api.value.trim(),url=link.value.trim();if(!/^https:\/\//i.test(base)){status.textContent='Pehle deployed Vercel API URL dalein.';return}if(!url){status.textContent='YouTube link paste karein.';return}let u;try{u=new URL(url)}catch(e){status.textContent='Valid YouTube URL dalein.';return}if(!/(^|\\.)youtube\\.com$|(^|\\.)youtu\\.be$/i.test(u.hostname)){status.textContent='Sirf YouTube link supported hai.';return}const target=base.replace(/\/$/,'')+'?type='+type+'&url='+encodeURIComponent(url);status.textContent=type.toUpperCase()+' download request khol rahe hain…';window.open(target,'_blank','noopener');}
+$('downloadMp3').addEventListener('click',()=>start('audio'));$('downloadMp4').addEventListener('click',()=>start('video'));
+})();
+</script>
+
 <script id="mpy-advanced-script">
 (()=>{const bar=document.getElementById('mpy-progress'),topBtn=document.getElementById('mpy-top');if(!bar||!topBtn)return;
 let ticking=false;const update=()=>{const d=document.documentElement,max=d.scrollHeight-innerHeight,p=max>0?Math.min(100,scrollY/max*100):0;bar.style.width=p+'%';topBtn.classList.toggle('is-visible',scrollY>420);ticking=false};
