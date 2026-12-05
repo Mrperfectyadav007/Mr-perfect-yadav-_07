@@ -505,6 +505,39 @@ nav a:hover,nav a.active{border-color:rgba(73,246,199,.42)!important;color:#bfff
 }
 </style>
 
+
+<style id="mpy-smooth-mode">
+/* Performance guard: keep the cinematic look without taxing phones */
+html{ text-rendering:optimizeLegibility }
+img,video{max-width:100%;height:auto}
+@media(max-width:760px), (hover:none) and (pointer:coarse){
+  header,.nav,.social-hub-bar,.music,.card,.social{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .scene3d:before,.scene3d:after,.ambient,.dust{animation:none!important;filter:none!important}
+  .scene3d:before{opacity:.35}
+  .halo,.halo:after{animation:none!important}
+  .card,.social,.music{will-change:auto!important;backface-visibility:visible}
+  .hero>div:first-child,.monogram,.orbit{transform:none!important}
+}
+.mpy-lite .scene3d:before,.mpy-lite .scene3d:after,.mpy-lite .ambient,.mpy-lite .dust,
+.mpy-lite .halo,.mpy-lite .halo:after{animation:none!important;filter:none!important}
+.mpy-lite header,.mpy-lite .card,.mpy-lite .social,.mpy-lite .music{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.mpy-lite .card,.mpy-lite .social,.mpy-lite .music{will-change:auto!important}
+@media(prefers-reduced-motion:reduce){.scene3d *,.halo,.halo:after{animation:none!important}}
+</style>
+<script id="mpy-smooth-guard">
+(()=> {
+ const root=document.documentElement;
+ const lowPower=(navigator.connection&&navigator.connection.saveData) ||
+   (navigator.deviceMemory&&navigator.deviceMemory<=4) ||
+   (navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4) ||
+   matchMedia('(max-width:760px)').matches;
+ if(lowPower) root.classList.add('mpy-lite');
+ document.addEventListener('visibilitychange',()=>{
+   root.classList.toggle('mpy-paused',document.hidden);
+ });
+})();
+</script>
+
 </head>
 <body>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
