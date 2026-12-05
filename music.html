@@ -129,6 +129,11 @@ a,button,input,textarea,select{ -webkit-tap-highlight-color:transparent }
 @media(max-width:640px){#mpy-top{right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#mpy-top,.mpy-live:before{transition:none;animation:none}}
 </style>
+
+<style id="music-player-pro">
+header{max-width:760px;margin:auto}main{padding-bottom:20px}.tabs{position:sticky;top:8px;z-index:4;padding:7px;border:1px solid #ff9b3240;border-radius:30px;background:#10140fee;backdrop-filter:blur(14px)}.tab{flex:1}.panel{box-shadow:0 16px 36px #0006,inset 0 1px #ffffff12}.search input:focus{border-color:#ffad55;box-shadow:0 0 0 3px #ff9b3220}.song{gap:10px}.song .cover{width:46px;height:46px}.song button{white-space:nowrap;padding:9px 12px}.song:nth-child(odd){background:#ffffff04;border-radius:12px;padding-left:8px;padding-right:8px}.upload{border:1px solid #ffb45c;background:linear-gradient(135deg,#302016,#1c1714);box-shadow:0 7px 20px #0006}#now{box-shadow:0 -14px 40px #0009;border-top-color:#ff9b3266}.progress{height:5px;cursor:pointer}.player-extras{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:9px}.player-extras button{padding:7px 11px;min-height:32px;font-size:10px}.player-extras button[aria-pressed="true"]{background:linear-gradient(135deg,#ffe5a0,#ff9c45)!important;color:#29100b!important}.player-extras label{display:flex;align-items:center;gap:6px;color:#d8c3a3;font:800 9px ui-monospace,monospace}.player-extras input{width:76px;accent-color:#ff9b32}.player-extras select{max-width:68px;padding:6px;border:1px solid #ff9b3266;border-radius:8px;background:#211711;color:#fff}.player-status{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:#ffbd76;font:800 9px ui-monospace,monospace;letter-spacing:1px}.player-status button{padding:5px 9px;min-height:26px;font-size:9px}#now .cover{background:radial-gradient(circle at 30% 20%,#ffe5a0,#ff7b36 55%,#8d241d);box-shadow:0 0 20px #ff8a3540}#trackTitle{color:#fff0d0}#trackArtist{color:#c8b9a8}#now .nowinner{padding-bottom:2px}
+@media(max-width:560px){body{padding-bottom:220px}#now{padding-top:9px}.player-extras{gap:7px}.player-extras label{font-size:8px}.player-extras input{width:58px}.controls{gap:24px}.player-status{font-size:8px}}
+</style>
 </head>
 <body>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
@@ -148,7 +153,7 @@ a,button,input,textarea,select{ -webkit-tap-highlight-color:transparent }
 </section>
 <p class="note">Online playback ke liye internet zaroori hai. Local MP3 files aapke phone par hi rehti hain. Sirf wahi audio stream karein jiske liye aapke paas sunne ka adhikar ho.</p>
 </main>
-<div id="now"><div class="nowinner"><div class="row"><div class="cover">♫</div><div class="info"><b id="trackTitle">No song selected</b><small id="trackArtist">Choose online music or local MP3</small></div></div><audio id="audio" preload="metadata"></audio><input class="progress" id="seek" type="range" min="0" max="100" value="0"><div class="time"><span id="elapsed">0:00</span><span id="duration">0:00</span></div><div class="controls"><button id="back" aria-label="Back">↺</button><button class="play" id="toggle" aria-label="Play">▶</button><button id="forward" aria-label="Forward">⟳</button></div></div></div>
+<div id="now"><div class="nowinner"><div class="row"><div class="cover">♫</div><div class="info"><b id="trackTitle">No song selected</b><small id="trackArtist">Choose online music or local MP3</small></div></div><audio id="audio" preload="metadata"></audio><input class="progress" id="seek" type="range" min="0" max="100" value="0"><div class="time"><span id="elapsed">0:00</span><span id="duration">0:00</span></div><div class="controls"><button id="back" aria-label="Previous track" title="Previous">⏮</button><button class="play" id="toggle" aria-label="Play">▶</button><button id="forward" aria-label="Next track" title="Next">⏭</button></div><div class="player-extras"><button id="shuffle" type="button" aria-pressed="false">⤨ Shuffle OFF</button><button id="repeat" type="button" aria-pressed="false">↻ Repeat OFF</button><label>VOL <input id="volume" type="range" min="0" max="1" step=".01" value="1"></label><label>SPEED <select id="speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value=".75">0.75×</option></select></label></div><div class="player-status"><span id="queueStatus">QUEUE · 0 TRACKS</span><button id="clearQueue" type="button">CLEAR QUEUE</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id), audio=$('audio');let playlist=[],index=-1,localUrls=[];
 function fmt(s){if(!Number.isFinite(s))return'0:00';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
@@ -169,6 +174,29 @@ $('back').onclick=()=>{if(audio.src)audio.currentTime=0};$('forward').onclick=()
 let ticking=false;const update=()=>{const d=document.documentElement,max=d.scrollHeight-innerHeight,p=max>0?Math.min(100,scrollY/max*100):0;bar.style.width=p+'%';topBtn.classList.toggle('is-visible',scrollY>420);ticking=false};
 addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});addEventListener('resize',update,{passive:true});topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));update();
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const n=document.querySelector(a.getAttribute('href'));if(n)n.setAttribute('tabindex','-1')}));
+})();
+</script>
+
+<script id="music-pro-engine">
+(()=>{
+ const $=id=>document.getElementById(id), audio=$('audio');
+ let shuffle=false,repeat=false;
+ const updateQueue=()=>{$('queueStatus').textContent='QUEUE · '+playlist.length+' TRACKS'+(index>=0?' · '+(index+1)+' PLAYING':'')};
+ const nextTrack=()=>{if(!playlist.length)return;if(shuffle&&playlist.length>1){let n=index;while(n===index)n=Math.floor(Math.random()*playlist.length);index=n;playTrack(playlist[index]);}else if(index<playlist.length-1){index++;playTrack(playlist[index]);}else if(repeat){index=0;playTrack(playlist[index]);}else{$('toggle').textContent='▶';}};
+ const previousTrack=()=>{if(!playlist.length)return;if(audio.currentTime>3){audio.currentTime=0;return;}if(shuffle&&playlist.length>1){let n=index;while(n===index)n=Math.floor(Math.random()*playlist.length);index=n;}else index=index>0?index-1:(repeat?playlist.length-1:0);playTrack(playlist[index]);};
+ $('back').onclick=previousTrack;$('forward').onclick=nextTrack;
+ $('shuffle').onclick=()=>{shuffle=!shuffle;$('shuffle').setAttribute('aria-pressed',String(shuffle));$('shuffle').textContent=shuffle?'⤨ Shuffle ON':'⤨ Shuffle OFF'};
+ $('repeat').onclick=()=>{repeat=!repeat;$('repeat').setAttribute('aria-pressed',String(repeat));$('repeat').textContent=repeat?'↻ Repeat ON':'↻ Repeat OFF'};
+ $('volume').oninput=e=>audio.volume=Number(e.target.value);
+ $('speed').onchange=e=>audio.playbackRate=Number(e.target.value);
+ $('clearQueue').onclick=()=>{playlist=[];index=-1;audio.pause();audio.removeAttribute('src');audio.load();$('trackTitle').textContent='Queue cleared';$('trackArtist').textContent='Choose a song to start listening';$('toggle').textContent='▶';updateQueue()};
+ const oldPlayTrack=playTrack;window.playTrack=playTrack;
+ audio.onended=()=>{if(repeat&&playlist.length===1){audio.currentTime=0;audio.play();return;}nextTrack()};
+ const originalShowSongs=showSongs;showSongs=function(items,target){originalShowSongs(items,target);updateQueue()};
+ const originalPlayTrack=playTrack;playTrack=function(item){originalPlayTrack(item);updateQueue()};
+ $('localFiles').addEventListener('change',()=>setTimeout(updateQueue,0));
+ document.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.code==='Space'){e.preventDefault();$('toggle').click()}if(e.code==='ArrowRight'&&audio.src)audio.currentTime=Math.min(audio.duration||Infinity,audio.currentTime+10);if(e.code==='ArrowLeft'&&audio.src)audio.currentTime=Math.max(0,audio.currentTime-10)});
+ updateQueue();
 })();
 </script>
 </body></html>
