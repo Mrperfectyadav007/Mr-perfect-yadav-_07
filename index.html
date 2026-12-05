@@ -75,6 +75,28 @@ section.content{transform-style:preserve-3d}
 @media(max-width:760px){.scene3d:before{opacity:.35}.dust{opacity:.2}.reveal{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.scene3d:before,.scene3d:after,.ambient,.dust,.halo{animation:none!important}.reveal{opacity:1;transform:none}}
 
+
+/* Colorful social cards: Instagram, Telegram, Channel */
+#social .social-grid{gap:22px;perspective:1200px}
+#social .social{overflow:hidden;isolation:isolate;min-height:245px;padding:28px;border-width:1px}
+#social .social:before{z-index:-1;opacity:.95;background:radial-gradient(circle at 100% 0%,var(--social-glow),transparent 55%),linear-gradient(145deg,var(--social-tint),#111116 72%)}
+#social .social:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid var(--social-border);pointer-events:none;transform:none;z-index:-1}
+#social .social:nth-child(1){--social-glow:#ff3d9a55;--social-tint:#40152f;--social-border:#ff72b888;--social-main:#ff70b7;--social-deep:#a51e69}
+#social .social:nth-child(2){--social-glow:#28b9ff55;--social-tint:#102d49;--social-border:#4bc4ff88;--social-main:#52c8ff;--social-deep:#087dbb}
+#social .social:nth-child(3){--social-glow:#39e0a455;--social-tint:#103d32;--social-border:#4be4ad88;--social-main:#54e6b2;--social-deep:#087e60}
+#social .social .icon{width:58px;height:58px;border-radius:19px;background:linear-gradient(145deg,#ffffff,var(--social-main));color:var(--social-deep);box-shadow:0 7px 0 var(--social-deep),0 15px 30px #0008,0 0 28px var(--social-glow);font-size:30px}
+#social .social h3{font-size:22px;letter-spacing:.2px}
+#social .social p{color:#d2d2dc}
+#social .social .go{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:10px 13px;border-radius:30px;background:var(--social-glow);border:1px solid var(--social-border);color:#fff;font-size:10px;letter-spacing:1.1px;box-shadow:inset 0 1px #ffffff25}
+#social .social:hover{transform:translateY(-9px) rotateX(3deg) rotateY(-2deg);border-color:var(--social-main);box-shadow:0 28px 55px #0009,0 0 34px var(--social-glow)}
+#social .social:hover .icon{transform:translateZ(38px) rotate(-7deg) scale(1.06)}
+#social .social .icon{transition:transform .3s ease}
+#social .social .go{transform:translateZ(28px);transition:transform .25s ease,background .25s ease}
+#social .social:hover .go{transform:translateZ(38px) translateX(4px);background:var(--social-deep)}
+#music .music{border-color:#d9b46b66}
+#music .music-icon{background:linear-gradient(145deg,#fff0b0,#ff9d42 55%,#e75b37);color:#38170e;box-shadow:0 10px 0 #98472a,0 23px 38px #0009,0 0 35px #ff9d4240}
+@media(max-width:760px){#social .social{min-height:215px}#social .social:hover{transform:none}}
+
 </style>
 </head>
 <body>
