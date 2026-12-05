@@ -610,5 +610,50 @@ addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);tickin
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const n=document.querySelector(a.getAttribute('href'));if(n)n.setAttribute('tabindex','-1')}));
 })();
 </script>
+
+<style id="mpy-feature-hub-style">
+#mpy-feature-launch{position:fixed;right:18px;bottom:82px;z-index:9998;border:1px solid #e8bd72aa;background:linear-gradient(135deg,#d4a85e,#f5dfa9);color:#17120a;border-radius:50px;padding:12px 16px;font:800 12px 'DM Sans',sans-serif;box-shadow:0 8px 28px #0008;cursor:pointer}
+#mpy-feature-panel{position:fixed;right:16px;bottom:138px;z-index:9999;width:min(340px,calc(100vw - 28px));max-height:min(72vh,620px);overflow:auto;background:#111116f5;color:#fafafa;border:1px solid #d9b46b66;border-radius:20px;padding:17px;box-shadow:0 20px 70px #000b;backdrop-filter:blur(14px);display:none}
+#mpy-feature-panel.open{display:block}#mpy-feature-panel h3{font-size:15px;margin:0 0 12px;color:#f1d79e}
+.mpy-feature-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#mpy-feature-panel input{min-width:0;flex:1;background:#ffffff0c;color:#fff;border:1px solid #ffffff25;border-radius:11px;padding:11px;font:inherit}
+.mpy-feature-btn{border:1px solid #d9b46b66;background:#ffffff0d;color:#f5dfa9;border-radius:11px;padding:10px 12px;font:700 12px 'DM Sans',sans-serif;cursor:pointer}
+#mpy-live-clock{font-size:23px;font-weight:800;letter-spacing:1px;color:#f5dfa9}#mpy-live-date{font-size:11px;color:#b8b8c2;margin-top:3px}
+#mpy-qr-wrap{display:none;text-align:center;padding:10px;background:#fff;border-radius:12px;margin-top:10px}#mpy-qr-wrap img{width:160px;height:160px;max-width:100%}#mpy-qr-wrap p{color:#222;font-size:11px;margin:5px 0 0}
+#mpy-welcome-toast{position:fixed;left:50%;top:92px;transform:translateX(-50%);z-index:9997;background:#141116ed;color:#f5dfa9;border:1px solid #d9b46b88;border-radius:30px;padding:11px 17px;font:700 12px 'DM Sans',sans-serif;box-shadow:0 10px 35px #0008;opacity:0;pointer-events:none;transition:opacity .35s}
+#mpy-welcome-toast.show{opacity:1}
+body.mpy-light{--bg:#f5f2eb;--panel:#fff;--white:#211b13;--muted:#655d50;background:#f5f2eb!important;color:#211b13!important}
+body.mpy-light:before{opacity:.12}body.mpy-light header{background:#f5f2ebed}body.mpy-light .lead,body.mpy-light nav a{color:#51483d}
+@media(max-width:600px){#mpy-feature-launch{right:12px;bottom:76px;padding:11px 13px}#mpy-feature-panel{right:10px;bottom:128px}}
+@media(prefers-reduced-motion:reduce){#mpy-feature-panel,#mpy-welcome-toast{transition:none}}
+</style>
+<div id="mpy-welcome-toast" role="status">राधे राधे 🙏 आपका स्वागत है — MR. PERFECT YADAV</div>
+<button id="mpy-feature-launch" type="button" aria-expanded="false" aria-controls="mpy-feature-panel">✦ SMART HUB</button>
+<section id="mpy-feature-panel" aria-label="Smart features">
+ <h3>MR. PERFECT YADAV · SMART HUB</h3>
+ <div id="mpy-live-clock">--:--:--</div><div id="mpy-live-date">तारीख लोड हो रही है…</div>
+ <div class="mpy-feature-row"><input id="mpy-site-search" type="search" placeholder="पेज में कुछ खोजें…" aria-label="पेज में खोजें"><button class="mpy-feature-btn" id="mpy-search-go">खोजें</button></div>
+ <div class="mpy-feature-row"><button class="mpy-feature-btn" id="mpy-theme-toggle">☼ Light / Dark</button><button class="mpy-feature-btn" id="mpy-qr-toggle">▦ QR Code</button></div>
+ <div id="mpy-qr-wrap"><img id="mpy-qr-image" alt="इस वेबसाइट का QR Code"><p>इस पेज को स्कैन करके खोलें</p></div>
+ <div class="mpy-feature-row"><span style="font-size:12px;color:#c9c4bb">इस डिवाइस पर विज़िट:</span><strong id="mpy-visit-count" style="color:#f5dfa9">1</strong></div>
+ <div class="mpy-feature-row"><a class="mpy-feature-btn" href="https://t.me/Mr_perfect_yadav_07robot" target="_blank" rel="noopener">♫ Music Bot खोलें</a><button class="mpy-feature-btn" id="mpy-share-page">↗ Share Page</button></div>
+ <p style="font-size:10px;color:#9e9aa3;margin:10px 0 0">घड़ी, खोज, थीम और विज़िट काउंटर इसी ब्राउज़र में काम करते हैं।</p>
+</section>
+<script id="mpy-feature-hub">
+(()=>{const $=id=>document.getElementById(id);const launch=$('mpy-feature-launch'),panel=$('mpy-feature-panel');
+if(!launch||!panel)return;
+launch.addEventListener('click',()=>{const open=panel.classList.toggle('open');launch.setAttribute('aria-expanded',String(open));});
+const tick=()=>{const d=new Date();$('mpy-live-clock').textContent=d.toLocaleTimeString('hi-IN',{hour12:true});$('mpy-live-date').textContent=d.toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});};tick();setInterval(tick,1000);
+const key='mpy-local-visits-v1';let visits=1;try{visits=Number(localStorage.getItem(key)||0)+1;localStorage.setItem(key,String(visits));}catch(e){}$('mpy-visit-count').textContent=String(visits);
+const themeKey='mpy-theme-v1';try{if(localStorage.getItem(themeKey)==='light')document.body.classList.add('mpy-light');}catch(e){}
+$('mpy-theme-toggle').addEventListener('click',()=>{document.body.classList.toggle('mpy-light');try{localStorage.setItem(themeKey,document.body.classList.contains('mpy-light')?'light':'dark');}catch(e){}});
+const makeQR=()=>{const img=$('mpy-qr-image');if(!img.src)img.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(location.href.split('#')[0]);};
+$('mpy-qr-toggle').addEventListener('click',()=>{const w=$('mpy-qr-wrap');w.style.display=w.style.display==='block'?'none':'block';if(w.style.display==='block')makeQR();});
+const search=()=>{const q=$('mpy-site-search').value.trim().toLocaleLowerCase('hi');if(!q)return;const nodes=[...document.querySelectorAll('main section, body section, article, a, h1, h2, h3')];const hit=nodes.find(el=>el.textContent.trim().toLocaleLowerCase('hi').includes(q)&&el.getClientRects().length);if(hit){hit.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});hit.style.outline='2px solid #e8bd72';setTimeout(()=>hit.style.outline='',1800);}else{$('mpy-site-search').setCustomValidity('कोई मिलान नहीं मिला');$('mpy-site-search').reportValidity();$('mpy-site-search').setCustomValidity('');}};
+$('mpy-search-go').addEventListener('click',search);$('mpy-site-search').addEventListener('keydown',e=>{if(e.key==='Enter')search();});
+$('mpy-share-page').addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:'MR. PERFECT YADAV',text:'मेरा Official Social Hub',url:location.href.split('#')[0]});else{await navigator.clipboard.writeText(location.href.split('#')[0]);$('mpy-share-page').textContent='✓ Link Copied';}}catch(e){}});
+const toast=$('mpy-welcome-toast');requestAnimationFrame(()=>toast.classList.add('show'));setTimeout(()=>toast.classList.remove('show'),4200);
+})();
+</script>
 </body>
 </html>
