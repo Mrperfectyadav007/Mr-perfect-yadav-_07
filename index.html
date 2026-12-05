@@ -365,6 +365,29 @@ nav a:hover,nav a.active{background:linear-gradient(120deg,#ff762c30,#ffc45b24);
 @media(prefers-reduced-motion:reduce){a.btn:before,.social .go:before,.social-tools button:before,.hub-share:before{display:none}}
 </style>
 
+
+<style id="mpy-cinematic-page-bg">
+/* Cinematic welcome backdrop */
+html{background:#080609!important;scroll-behavior:smooth}
+body{background:linear-gradient(145deg,#090609 0%,#16090b 38%,#090a12 72%,#080609 100%)!important;isolation:isolate;position:relative}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+radial-gradient(ellipse at 14% 12%,rgba(255,62,18,.28),transparent 34%),
+radial-gradient(ellipse at 88% 18%,rgba(255,153,0,.20),transparent 30%),
+radial-gradient(ellipse at 72% 78%,rgba(190,24,54,.17),transparent 35%),
+radial-gradient(ellipse at 18% 88%,rgba(255,116,0,.13),transparent 32%),
+linear-gradient(135deg,#090609 0%,#14090d 48%,#080a12 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(255,190,110,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,190,110,.12) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 92%)}
+.scene3d{z-index:-1!important;opacity:.8}
+.ambient{background:radial-gradient(ellipse at 50% 0%,rgba(255,92,20,.18),transparent 60%)!important}
+.hero{position:relative}
+.hero:before{content:"";position:absolute;inset:-10% -5%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(255,91,20,.15),transparent 64%);filter:blur(18px)}
+.content{position:relative}
+.content:before{content:"";position:absolute;left:50%;top:0;width:min(86%,900px);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,151,73,.45),rgba(255,65,37,.38),transparent)}
+header,.nav,.social-hub-bar,.music,.card,.social{backdrop-filter:blur(12px)}
+@media(max-width:760px){body:after{background-size:38px 38px;opacity:.12}body:before{background:radial-gradient(ellipse at 10% 8%,rgba(255,62,18,.22),transparent 36%),radial-gradient(ellipse at 92% 24%,rgba(255,153,0,.14),transparent 30%),linear-gradient(145deg,#090609,#14090d 55%,#080a12)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
 </head>
 <body>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
