@@ -538,6 +538,8 @@ img,video{max-width:100%;height:auto}
 })();
 </script>
 
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
@@ -655,5 +657,18 @@ $('mpy-share-page').addEventListener('click',async()=>{try{if(navigator.share)aw
 const toast=$('mpy-welcome-toast');requestAnimationFrame(()=>toast.classList.add('show'));setTimeout(()=>toast.classList.remove('show'),4200);
 })();
 </script>
+
+<script id="mpy-pwa-install">
+(()=>{let deferredPrompt=null;const installBtn=document.createElement('button');installBtn.type='button';installBtn.id='mpy-install-app';installBtn.textContent='⬇ Install App';installBtn.setAttribute('aria-label','Install website as app');Object.assign(installBtn.style,{position:'fixed',left:'16px',bottom:'18px',zIndex:'9998',padding:'11px 15px',borderRadius:'24px',border:'1px solid #d9b46b',background:'#17120a',color:'#f5dfa9',fontWeight:'800',fontSize:'12px',cursor:'pointer',display:'none',boxShadow:'0 8px 24px #0008'});document.body.appendChild(installBtn);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='block';});
+installBtn.addEventListener('click',async()=>{if(!deferredPrompt){installBtn.textContent='Browser menu ⋮ → Add to Home screen';return;}deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display='none';});
+window.addEventListener('appinstalled',()=>{installBtn.style.display='none';});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const panel=document.getElementById('mpy-feature-panel'),launch=document.getElementById('mpy-feature-launch'),search=document.getElementById('mpy-site-search');
+document.addEventListener('keydown',e=>{if((e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&!/input|textarea|select/i.test(document.activeElement.tagName)){e.preventDefault();if(panel&&!panel.classList.contains('open'))launch?.click();search?.focus();}if(e.key==='Escape'&&panel?.classList.contains('open'))launch?.click();});
+document.addEventListener('click',e=>{if(panel?.classList.contains('open')&&!panel.contains(e.target)&&!launch?.contains(e.target)){panel.classList.remove('open');launch?.setAttribute('aria-expanded','false');}});
+})();
+</script>
+
 </body>
 </html>
