@@ -150,13 +150,26 @@ header{max-width:760px;margin:auto}main{padding-bottom:20px}.tabs{position:stick
 #mpy-visualizer{width:100%;height:54px;display:block;border-radius:12px;background:#090909;margin-top:10px}
 .studio-badge{font:800 9px ui-monospace,monospace;letter-spacing:1px;color:#ffbd76}
 @media(max-width:560px){.studio-tools{grid-template-columns:1fr}.studio-card{padding:13px}}
+</style><style id="mpy-video-styles">
+.video-studio{margin:16px 0;padding:16px;border:1px solid #ff9b3248;border-radius:20px;background:linear-gradient(145deg,#1c1712,#101114);box-shadow:0 12px 35px #0005}
+.video-studio h2{margin:0 0 6px}.video-stage{position:relative;background:#000;border-radius:15px;overflow:hidden;margin:12px 0;aspect-ratio:16/9;display:grid;place-items:center}
+.video-stage video{width:100%;height:100%;max-height:65vh;object-fit:contain;background:#000}
+.video-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.video-tools input{width:100%;min-width:0;padding:12px;border:1px solid #ff9b3255;border-radius:11px;background:#151515;color:#fff}
+.video-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.video-actions button,.video-actions label{padding:10px 13px;border-radius:11px;border:1px solid #ff9b3266;background:#241a13;color:#ffe0a3;font-size:12px;cursor:pointer}
+.video-playlist{display:grid;gap:7px;max-height:210px;overflow:auto;margin-top:12px}
+.video-entry{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border-radius:10px;background:#ffffff0a;font-size:12px}
+.video-entry span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.video-entry button{border:1px solid #ff9b3266;background:#241a13;color:#ffe0a3;border-radius:9px;padding:7px}
+@media(max-width:560px){.video-tools{grid-template-columns:1fr}.video-studio{padding:12px}}
 </style></head>
 <body>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
 <div class="holo-overlay" aria-hidden="true"><i class="holo-corner tl"></i><i class="holo-corner tr"></i><i class="holo-corner bl"></i><i class="holo-corner br"></i></div>
 <header><div><h1>MR. PERFECT YADAV</h1><small>MUSIC PLAYER</small></div><span style="font-size:26px">♫</span></header>
 <main>
-<div class="tabs"><button class="tab active" id="onlineTab">Online</button><button class="tab" id="localTab">My MP3</button></div>
+<div class="tabs"><button class="tab active" id="onlineTab">Online</button><button class="tab" id="localTab">My MP3</button><button class="tab" id="videoTab">Video</button></div>
 <section id="online">
 <h2>What do you want to play?</h2><p class="sub">Online audio • Free & openly available recordings</p>
 <div class="search"><input id="query" placeholder="Song, artist ya music search karein"><button class="primary" id="searchBtn">Search</button></div>
@@ -168,7 +181,15 @@ header{max-width:760px;margin:auto}main{padding-bottom:20px}.tabs{position:stick
 <div id="localList" class="panel"><p class="note">Abhi koi local song select nahi kiya gaya.</p></div>
 </section>
 
-<section class="panel" id="youtube-download">
+<section id="video" class="hidden video-studio">
+<h2>🎬 Video Studio</h2><p class="sub">Apne device ki video ya direct MP4/WebM link play karein. YouTube link ko embedded player mein kholen.</p>
+<div class="video-stage"><video id="mpyVideo" controls playsinline preload="metadata" controlslist="nodownload"><track id="mpyCaptionTrack" kind="captions" srclang="hi" label="Hindi captions" default></video></div>
+<div class="video-tools"><input id="videoUrl" type="url" placeholder="Direct MP4 / WebM video URL"><input id="videoTitle" type="text" placeholder="Video ka naam (optional)"></div>
+<div class="video-actions"><button id="loadVideoUrl" type="button">▶ Play URL</button><label for="videoFiles">＋ Choose videos</label><input id="videoFiles" type="file" accept="video/*" multiple hidden><button id="videoPip" type="button">▣ Picture-in-Picture</button><button id="videoFull" type="button">⛶ Fullscreen</button><button id="videoMute" type="button">Mute</button></div>
+<div class="video-tools"><select id="videoSpeed" aria-label="Video speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1× Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><input id="captionFile" type="file" accept=".vtt,text/vtt" aria-label="Choose subtitles VTT"></div>
+<div class="video-actions"><button id="youtubeOpen" type="button">YouTube Search</button><button id="videoClear" type="button">Clear video</button></div>
+<div id="videoPlaylist" class="video-playlist"><p class="note">Selected videos yahan dikhenge.</p></div><p id="videoStatus" class="note" aria-live="polite">READY · VIDEO STUDIO</p>
+</section>\n<section class="panel" id="youtube-download">
 <h2>YouTube Download</h2>
 <p class="sub">Apne ya download ki permission wale YouTube content ke liye MP3 / MP4</p>
 <input id="ytLink" type="url" placeholder="YouTube video link paste karein" style="width:100%;background:#18231b;border:1px solid #76502e;color:white;padding:14px;border-radius:14px;margin:8px 0">
@@ -192,8 +213,8 @@ header{max-width:760px;margin:auto}main{padding-bottom:20px}.tabs{position:stick
 const $=id=>document.getElementById(id), audio=$('audio');let playlist=[],index=-1,localUrls=[];
 function fmt(s){if(!Number.isFinite(s))return'0:00';return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
 function playTrack(item){$('trackTitle').textContent=item.title;$('trackArtist').textContent=item.artist||'Unknown artist';audio.src=item.url;audio.play().then(()=>$('toggle').textContent='Ⅱ').catch(()=>$('toggle').textContent='▶')}
-function setTab(which){$('online').classList.toggle('hidden',which!=='online');$('local').classList.toggle('hidden',which!=='local');$('onlineTab').classList.toggle('active',which==='online');$('localTab').classList.toggle('active',which==='local')}
-$('onlineTab').onclick=()=>setTab('online');$('localTab').onclick=()=>setTab('local');
+function setTab(which){$('online').classList.toggle('hidden',which!=='online');$('local').classList.toggle('hidden',which!=='local');$('video').classList.toggle('hidden',which!=='video');$('onlineTab').classList.toggle('active',which==='online');$('localTab').classList.toggle('active',which==='local');$('videoTab').classList.toggle('active',which==='video')}
+$('onlineTab').onclick=()=>setTab('online');$('localTab').onclick=()=>setTab('local');$('videoTab').onclick=()=>setTab('video');
 function showSongs(items,target){target.innerHTML='';if(!items.length){target.textContent='Koi result nahi mila. Dusra search try karein.';return}items.forEach((s,i)=>{let div=document.createElement('div');div.className='row song';div.innerHTML='<div class="cover">♫</div><div class="info"><b></b><small></small></div><button class="primary">▶ Play</button>';div.querySelector('b').textContent=s.title;div.querySelector('small').textContent=s.artist||'Audio recording';div.querySelector('button').onclick=()=>{playlist=items;index=i;playTrack(s)};target.appendChild(div)})}
 $('searchBtn').onclick=async()=>{let q=$('query').value.trim();if(!q)return;let box=$('results');box.textContent='Searching online audio…';$('searchBtn').disabled=true;try{let url='https://archive.org/advancedsearch.php?q='+encodeURIComponent('mediatype:audio AND ('+q+')')+'&fl[]=identifier,title,creator&rows=25&page=1&output=json';let r=await fetch(url);if(!r.ok)throw Error('Search service unavailable');let data=await r.json();let docs=data.response?.docs||[];let tracks=await Promise.all(docs.slice(0,12).map(async d=>{try{let m=await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier));let j=await m.json();let f=(j.files||[]).find(x=>x.name&&/\.mp3$/i.test(x.name)&&!x.name.includes('__ia_thumb'));if(!f)return null;return{title:d.title||f.name,artist:Array.isArray(d.creator)?d.creator.join(', '):(d.creator||'Internet Archive'),url:'https://archive.org/download/'+encodeURIComponent(d.identifier)+'/'+f.name}}catch(e){return null}}));showSongs(tracks.filter(Boolean),box)}catch(e){box.textContent='Online search abhi nahi chal pa raha. Internet connection check karke dobara try karein.'}finally{$('searchBtn').disabled=false}};
 $('query').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchBtn').click()});
@@ -270,5 +291,26 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
  audio.addEventListener('pause',()=>{$('visualStatus').textContent='PAUSED'});
  document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(e.code==='KeyN')$('forward').click();if(e.code==='KeyP')$('back').click();if(e.code==='KeyM')$('muteToggle').click()});
  renderFavs();
+})();
+</script><script id="mpy-video-engine">
+(()=>{const $=id=>document.getElementById(id),v=$('mpyVideo');let list=[],idx=-1,urls=[],captionUrl='';
+const status=t=>$('videoStatus').textContent=t;
+function play(item){idx=list.indexOf(item);v.src=item.url;v.load();v.play().then(()=>status('PLAYING · '+item.name)).catch(()=>status('Video ready. Play button dabayein ya URL check karein.'))}
+function render(){const box=$('videoPlaylist');box.replaceChildren();if(!list.length){box.textContent='Selected videos yahan dikhenge.';return}list.forEach((item,i)=>{const row=document.createElement('div');row.className='video-entry';const name=document.createElement('span');name.textContent=(i+1)+'. '+item.name;const b=document.createElement('button');b.textContent='PLAY';b.onclick=()=>play(item);row.append(name,b);box.append(row)})}
+function addFiles(files){for(const f of files){if(!f.type.startsWith('video/'))continue;const url=URL.createObjectURL(f);urls.push(url);list.push({name:f.name,url})}render();if(list.length)play(list[list.length-1]);}
+$('videoFiles').addEventListener('change',e=>addFiles([...e.target.files]));
+$('loadVideoUrl').onclick=()=>{const url=$('videoUrl').value.trim();if(!url)return status('Direct video URL paste karein.');if(/youtu\.be\/|youtube\.com\/(watch|shorts|embed)/i.test(url)){const m=url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/);if(!m)return status('YouTube URL samajh nahi aaya.');const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1';frame.title='YouTube video';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.style.cssText='width:100%;height:100%;border:0;position:absolute;inset:0';$('videoStageFrame')?.remove();const stage=v.parentElement;v.pause();v.hidden=true;frame.id='videoStageFrame';stage.append(frame);status('YouTube embedded player loaded.');return}
+$('videoStageFrame')?.remove();v.hidden=false;const item={name:$('videoTitle').value.trim()||'Online video',url};list.push(item);render();play(item)};
+$('videoSpeed').onchange=e=>v.playbackRate=Number(e.target.value);
+$('videoMute').onclick=()=>{v.muted=!v.muted;$('videoMute').textContent=v.muted?'Unmute':'Mute'};
+$('videoPip').onclick=async()=>{try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else if(document.pictureInPictureEnabled)await v.requestPictureInPicture();else status('Picture-in-Picture supported nahi hai.')}catch{status('PIP is video/browser mein available nahi hai.')}};
+$('videoFull').onclick=()=>{const stage=v.parentElement;if(document.fullscreenElement)document.exitFullscreen?.();else stage.requestFullscreen?.()};
+$('captionFile').onchange=e=>{const f=e.target.files[0];if(!f)return; if(captionUrl)URL.revokeObjectURL(captionUrl);captionUrl=URL.createObjectURL(f);$('mpyCaptionTrack').src=captionUrl;status('Subtitles loaded · '+f.name)};
+$('youtubeOpen').onclick=()=>{const q=$('videoTitle').value.trim()||$('videoUrl').value.trim();window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener')};
+$('videoClear').onclick=()=>{v.pause();v.removeAttribute('src');v.load();$('videoStageFrame')?.remove();v.hidden=false;list=[];idx=-1;render();status('Video cleared.')};
+v.addEventListener('ended',()=>{if(idx>=0&&idx+1<list.length)play(list[idx+1]);else status('VIDEO ENDED')});
+v.addEventListener('error',()=>status('Video load nahi hua. Direct MP4/WebM link ya supported file try karein.'));
+window.addEventListener('beforeunload',()=>{urls.forEach(u=>URL.revokeObjectURL(u));if(captionUrl)URL.revokeObjectURL(captionUrl)});
+render();
 })();
 </script></body></html>
