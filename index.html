@@ -333,6 +333,38 @@ body:after{display:none}.scene3d{opacity:.38}
 }
 @media(prefers-reduced-motion:reduce){.dust,.scene3d:before,.scene3d:after,.ambient,.halo,.holo-field *, .profile-photo,body:after{animation:none!important}}
 </style>
+
+<style id="mpy-stylish-link-background">
+/* Stylish luminous backgrounds for every clickable link */
+a.btn,.social .go,.social-tools button,.hub-share,nav a{
+  position:relative;isolation:isolate;overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease;
+}
+a.btn:not(.gold){background:linear-gradient(135deg,#24212a,#111923 55%,#24180f);border:1px solid #ffb45a66;color:#ffe0ad;box-shadow:inset 0 1px #ffffff20,0 7px 22px #0008}
+a.btn.gold{background:linear-gradient(120deg,#ff7b32 0%,#ffbd54 48%,#ffe49a 100%);color:#271307;box-shadow:inset 0 1px #ffffffa8,0 6px 0 #9c4b20,0 15px 30px #ff7b3233}
+a.btn:before,.social .go:before,.social-tools button:before,.hub-share:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(110deg,transparent 15%,#ffffff35 48%,transparent 75%);
+  transform:translateX(-130%);transition:transform .55s ease;
+}
+a.btn:hover:before,.social .go:hover:before,.social-tools button:hover:before,.hub-share:hover:before{transform:translateX(130%)}
+a.btn:hover,.social .go:hover,.social-tools button:hover,.hub-share:hover{
+  transform:translateY(-3px);box-shadow:0 12px 28px #0009,0 0 20px #ff9b3240;border-color:#ffd078;
+}
+nav a{background:linear-gradient(135deg,#ffffff0a,#ff9b3210);border:1px solid #ffffff12}
+nav a:hover,nav a.active{background:linear-gradient(120deg,#ff762c30,#ffc45b24);border-color:#ffb45a88;box-shadow:inset 0 1px #ffffff25,0 5px 18px #ff8b3020}
+#social .social .go{background:linear-gradient(110deg,var(--social-dark),#17151d 78%);box-shadow:inset 0 1px #ffffff25,0 7px 18px #0008}
+#social .social:hover .go{background:linear-gradient(110deg,var(--social-color),var(--social-dark));color:#fff}
+#apps .social .go{background:linear-gradient(110deg,#ff9b3230,#ffffff0a);border:1px solid #ffb65d66;color:#ffe0ad;box-shadow:inset 0 1px #ffffff20,0 8px 20px #0008}
+.social-tools button,.hub-share{background:linear-gradient(120deg,#3a2118,#171923 70%,#102638);color:#ffe0ad;border:1px solid #ffad5570;box-shadow:inset 0 1px #ffffff20,0 8px 22px #0008}
+@media(max-width:760px){
+ a.btn{min-height:48px}
+ nav a{border-radius:13px}
+ a.btn:hover,.social .go:hover,.social-tools button:hover,.hub-share:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){a.btn:before,.social .go:before,.social-tools button:before,.hub-share:before{display:none}}
+</style>
+
 </head>
 <body>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
