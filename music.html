@@ -79,6 +79,39 @@ button:focus-visible,.btn:focus-visible{outline:2px solid #ffe3a0!important;outl
 .menu{border-radius:12px!important}
 @media(prefers-reduced-motion:reduce){.btn,button{transition:none!important}}
 
+
+/* JARVIS cinematic control finish */
+:root{--jy-red:#c92725;--jy-orange:#ff7138;--jy-gold:#ffd47a;--jy-dark:#42110f}
+:is(button,.btn,[role="button"],input[type="button"],input[type="submit"]){
+ position:relative!important;isolation:isolate;overflow:hidden;
+ min-height:42px;border:1px solid rgba(255,202,125,.82)!important;
+ border-radius:13px!important;
+ background:linear-gradient(145deg,#ffb65e 0%,#f15b35 38%,#b91f2c 100%)!important;
+ color:#fff8e9!important;font-weight:800!important;letter-spacing:.035em;
+ text-shadow:0 1px 3px #57100c!important;
+ box-shadow:0 5px 0 #64171a,0 9px 20px rgba(255,75,35,.24),inset 0 1px 0 #fff9,inset 0 -2px 5px #67170d66!important;
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important;
+}
+:is(button,.btn,[role="button"],input[type="button],input[type="submit"])::after{
+ content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;
+ background:linear-gradient(110deg,transparent 18%,rgba(255,255,255,.52) 48%,transparent 76%);
+ transform:translateX(-140%);transition:transform .6s ease;
+}
+:is(button,.btn,[role="button],input[type="button"],input[type="submit"]):hover{
+ transform:translateY(-3px)!important;filter:brightness(1.12) saturate(1.12);
+ box-shadow:0 8px 0 #64171a,0 15px 28px rgba(255,92,43,.36),0 0 18px #ffb34d55,inset 0 1px 0 #fff!important;
+}
+:is(button,.btn,[role="button],input[type="button"],input[type="submit"]):hover::after{transform:translateX(140%)}
+:is(button,.btn,[role="button],input[type="button"],input[type="submit"]):active{
+ transform:translateY(3px) scale(.985)!important;
+ box-shadow:0 2px 0 #64171a,0 4px 9px #0008!important;
+}
+:is(button,.btn,[role="button],input[type="button"],input[type="submit"]):focus-visible{outline:2px solid #ffe8ac!important;outline-offset:4px}
+:is(button,.btn,[role="button],input[type="button],input[type="submit"]):disabled{opacity:.48!important;filter:grayscale(.5);cursor:not-allowed}
+:is(.tab,.menu,#mic,#back,#forward,.play){border-radius:50px!important}
+:is(.tab.active,.primary,.play){background:linear-gradient(135deg,#ffe5a0,#ff9c45 42%,#d72e2a)!important;color:#29100b!important;text-shadow:none!important}
+@media(prefers-reduced-motion:reduce){:is(button,.btn,[role="button"]){transition:none!important}}
+
 </style></head>
 <body>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
