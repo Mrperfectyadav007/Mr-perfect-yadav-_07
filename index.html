@@ -100,6 +100,39 @@ section.content{transform-style:preserve-3d}
 
 .profile-frame{width:min(390px,82vw);display:flex;flex-direction:column;align-items:center;gap:20px;position:relative;z-index:1}.profile-photo{width:min(330px,72vw);aspect-ratio:1;object-fit:cover;object-position:center 36%;border-radius:50%;border:4px solid #d9b46b;box-shadow:0 0 0 10px #d9b46b18,0 25px 70px #000b,0 0 55px #d9b46b44}.profile-name{font:800 clamp(22px,3vw,32px)/1.15 Playfair Display,serif;color:var(--gold2);text-align:center;letter-spacing:1px;text-shadow:0 5px 0 #805b2c,0 10px 25px #000}
 @media(max-width:760px){.profile-frame{width:100%}.profile-photo{width:240px}.profile-name{font-size:23px}}
+
+/* Live cinematic hologram background */
+body{background:#070709}
+.scene3d{z-index:0;opacity:.9}
+main,.shell,header,footer{position:relative;z-index:1}
+.scene3d:before{opacity:.75;background-size:80px 80px;animation:gridDrift 18s linear infinite}
+.scene3d:after{background:radial-gradient(circle,#ff9a3524 0%,#d9b46b12 34%,transparent 70%);animation:ambientFloat 10s ease-in-out infinite alternate}
+.ambient{background:radial-gradient(circle,#ff4d2520 0%,#f5bd5b12 38%,transparent 70%)}
+.visual{isolation:isolate}
+.holo-field{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0;perspective:900px}
+.holo-field:before{content:"";position:absolute;width:min(440px,92vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,transparent,#ff9c3a35,transparent,#ffcf6a30,transparent,#ff542d25,transparent);filter:blur(18px);animation:holoPulse 5s ease-in-out infinite}
+.holo-field:after{content:"";position:absolute;width:min(370px,78vw);aspect-ratio:1;border-radius:50%;border:1px solid #ffbd6745;box-shadow:0 0 35px #ff9b3b24,inset 0 0 35px #ff9b3b18;animation:holoBreath 4s ease-in-out infinite}
+.holo-ring{position:absolute;width:min(430px,90vw);aspect-ratio:1;border-radius:50%;border:1px solid #ffb64d55;box-shadow:0 0 18px #ff9b3b22,inset 0 0 20px #ff9b3b12}
+.ring-a{border-style:dashed;animation:holoSpin 26s linear infinite}
+.ring-b{width:min(390px,82vw);border-color:#ff633b66;border-left-color:transparent;border-right-color:transparent;transform:rotateX(68deg);animation:holoSpinReverse 17s linear infinite}
+.ring-c{width:min(350px,74vw);border-color:#ffe08a66;border-top-color:transparent;border-bottom-color:transparent;transform:rotateY(68deg);animation:holoSpin 21s linear infinite}
+.holo-scan{position:absolute;width:min(330px,70vw);height:2px;background:linear-gradient(90deg,transparent,#ffb94e,#fff1b0,#ff6239,transparent);box-shadow:0 0 18px #ff9c3b;animation:holoScan 4.8s ease-in-out infinite;opacity:.75}
+.holo-data{position:absolute;font:700 9px/1 'DM Sans',sans-serif;letter-spacing:2px;color:#ffd18a;text-shadow:0 0 12px #ff8b35;opacity:.75;white-space:nowrap}
+.data-a{top:13%;right:2%;animation:dataBlink 3s ease-in-out infinite}
+.data-b{bottom:13%;left:0;animation:dataBlink 4s ease-in-out infinite reverse}
+.data-c{top:49%;left:-4%;writing-mode:vertical-rl;animation:dataBlink 5s ease-in-out infinite}
+.profile-frame{z-index:2}
+.profile-photo{box-shadow:0 0 0 8px #ffb84a18,0 0 0 17px #ff733018,0 25px 70px #000d,0 0 65px #ff9b3b66;animation:photoGlow 4s ease-in-out infinite}
+.profile-name{color:#ffe0a3;text-shadow:0 0 18px #ff9b3b99,0 5px 0 #805b2c,0 10px 25px #000}
+@keyframes holoSpin{to{transform:rotate(360deg)}}
+@keyframes holoSpinReverse{to{transform:rotateX(68deg) rotate(360deg)}}
+@keyframes holoScan{0%,100%{transform:translateY(-135px);opacity:0}20%,80%{opacity:.8}50%{transform:translateY(135px);opacity:.9}}
+@keyframes holoPulse{0%,100%{transform:scale(.88) rotate(0);opacity:.5}50%{transform:scale(1.08) rotate(180deg);opacity:1}}
+@keyframes holoBreath{0%,100%{transform:scale(.94);opacity:.45}50%{transform:scale(1.06);opacity:.9}}
+@keyframes photoGlow{0%,100%{filter:saturate(1);box-shadow:0 0 0 8px #ffb84a18,0 0 0 17px #ff733018,0 25px 70px #000d,0 0 45px #ff9b3b44}50%{filter:saturate(1.08);box-shadow:0 0 0 8px #ffb84a2b,0 0 0 17px #ff73302b,0 25px 70px #000d,0 0 75px #ff9b3b77}}
+@keyframes dataBlink{0%,100%{opacity:.35}50%{opacity:.95}}
+@media(max-width:760px){.holo-field{inset:-10px}.holo-data{font-size:7px}.data-a{right:-3%}.data-c{left:-2%}.holo-ring{opacity:.8}}
+@media(prefers-reduced-motion:reduce){.holo-field *,.profile-photo{animation:none!important}}
 </style>
 </head>
 <body>
@@ -107,7 +140,7 @@ section.content{transform-style:preserve-3d}
 <main class="shell">
 <section class="hero" id="home">
 <div><div class="eyebrow">Welcome to my official space</div><h1>MR. PERFECT<br><span>YADAV.</span></h1><p class="lead">राधे राधे! स्वागत है मेरी आधिकारिक वेबसाइट पर। यहाँ आप मेरे बारे में जान सकते हैं, मेरे सोशल मीडिया पेज से जुड़ सकते हैं और मेरे Music Bot का आनंद ले सकते हैं।</p><div class="actions"><a class="btn gold" href="#about">मेरे बारे में जानें ↗</a><a class="btn" href="#social">मेरे सोशल पेज</a></div></div>
-<div class="visual"><div class="profile-frame"><img class="profile-photo" src="./dp.jpg" alt="MR. PERFECT YADAV profile photo"><div class="profile-name">MR. PERFECT YADAV</div></div><div class="orbit">✦ PERSONAL • OFFICIAL</div></div>
+<div class="visual"><div class="holo-field" aria-hidden="true"><i class="holo-ring ring-a"></i><i class="holo-ring ring-b"></i><i class="holo-ring ring-c"></i><i class="holo-scan"></i><span class="holo-data data-a">SYSTEM ONLINE</span><span class="holo-data data-b">MR • PERFECT • YADAV</span><span class="holo-data data-c">HOLOGRAPHIC INTERFACE</span></div><div class="profile-frame"><img class="profile-photo" src="./dp.jpg" alt="MR. PERFECT YADAV profile photo"><div class="profile-name">MR. PERFECT YADAV</div></div><div class="orbit">✦ PERSONAL • OFFICIAL</div></div>
 </section>
 <section class="content" id="about"><div class="section-head"><div><div class="eyebrow">A little introduction</div><h2>मेरी पहचान</h2></div><p>एक छोटी-सी झलक — मेरी सोच, मेरी रुचियाँ और मेरी डिजिटल दुनिया।</p></div><div class="about-grid"><article class="card"><div class="quote">“सपने बड़े रखो, मेहनत रोज़ करो और अपनी पहचान खुद बनाओ।”</div></article><article class="card"><h3>नमस्ते, मैं MR. PERFECT YADAV हूँ।</h3><p>मुझे नई चीज़ें सीखना, तकनीक के साथ प्रयोग करना और डिजिटल दुनिया में कुछ नया बनाना पसंद है। यह वेबसाइट मेरे परिचय और मेरे सभी आधिकारिक ऑनलाइन पेजों का एक ही स्थान है। आप यहाँ से सीधे मुझसे और मेरी कम्युनिटी से जुड़ सकते हैं।</p></article></div></section>
 <section class="content" id="social"><div class="section-head"><div><div class="eyebrow">Find me online</div><h2>मेरे सोशल पेज</h2></div><p>मेरे साथ जुड़े रहें — अपडेट्स, पोस्ट और कम्युनिटी के लिए आधिकारिक लिंक।</p></div><div class="social-grid">
