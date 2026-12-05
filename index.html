@@ -29,6 +29,29 @@ section.content{padding:85px 0;border-top:1px solid var(--line)}.section-head{di
 .music{display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px;background:linear-gradient(115deg,#211b12,#151318 60%,#111014);border:1px solid #d9b46b44;border-radius:26px;padding:35px}.music h3{font:700 32px 'Playfair Display',serif;margin:12px 0}.music p{color:#b7b0a5;line-height:1.8;margin:0;max-width:600px}.music-icon{width:100px;height:100px;border-radius:28px;display:grid;place-items:center;font-size:40px;color:#21170a;background:linear-gradient(145deg,#f2d79b,#b98335);box-shadow:0 12px 40px #c99b3b30}
 footer{padding:30px 0 42px;border-top:1px solid var(--line);color:#777781;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot b{color:#d9bd86}
 @media(max-width:760px){.shell{width:min(100% - 30px,560px)}header{height:68px}.menu{display:block}nav{display:none;position:absolute;top:67px;left:0;right:0;padding:14px 18px 18px;background:#0d0d11;border-bottom:1px solid var(--line);flex-wrap:wrap}nav.open{display:flex}nav a{flex:1;text-align:center}.hero{grid-template-columns:1fr;gap:20px;padding:65px 0 55px;min-height:auto}.hero h1{font-size:58px}.visual{min-height:330px}.halo{width:270px}.monogram{font-size:115px}.orbit{right:0;top:5%}.section-head{display:block}.section-head p{margin-top:14px}.about-grid,.social-grid{grid-template-columns:1fr}.social{min-height:190px}.music{grid-template-columns:1fr}.music-icon{grid-row:1;width:75px;height:75px;font-size:30px}.content{padding:65px 0!important}}
+
+/* Premium 3D depth layer */
+body{perspective:1400px;transform-style:preserve-3d}
+main{transform-style:preserve-3d}
+.hero{perspective:1200px}
+.hero>div:first-child{transform:translateZ(35px)}
+.visual{perspective:1000px;transform-style:preserve-3d}
+.halo{transform-style:preserve-3d;box-shadow:0 35px 80px #0009,0 0 90px #c99b3b20,inset 0 0 70px #c99b3b12;transition:transform .35s ease}
+.monogram{transform:translateZ(75px);text-shadow:0 5px 0 #805b2c,0 10px 0 #563d20,0 18px 35px #000,0 0 55px #d9a94d88}
+.orbit{transform:translateZ(100px);box-shadow:0 18px 35px #0009}
+.card,.social,.music{position:relative;transform-style:preserve-3d;box-shadow:0 18px 35px #0007,inset 0 1px #ffffff12;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;will-change:transform}
+.card:before,.social:before,.music:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#ffffff12,transparent 32%,transparent 70%,#e8bd7210)}
+.card h3,.card p,.quote,.social .icon,.social h3,.social p,.social .go,.music h3,.music p,.music .eyebrow,.music .btn,.music-icon{transform:translateZ(24px)}
+.social{background:linear-gradient(145deg,#242127,#131217 55%,#0c0c10);border-color:#d9b46b30}
+.social .icon{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,#f1d69b,#9d6b2e);color:#21170a;box-shadow:0 9px 0 #68471f,0 15px 24px #0008;font-size:25px}
+.social:hover,.card:hover{box-shadow:0 30px 55px #000a,0 0 28px #d9b46b15;border-color:#d9b46b88}
+.music{box-shadow:0 28px 55px #0009,inset 0 1px #ffffff18;background:linear-gradient(145deg,#302416,#17141a 62%,#0e0d11)}
+.music-icon{box-shadow:0 10px 0 #795321,0 23px 38px #0009,inset 0 2px #fff9;transform:translateZ(48px) rotateY(-12deg) rotateX(8deg)}
+.btn{box-shadow:0 5px 0 #0008,0 10px 22px #0005}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0008}
+section.content{transform-style:preserve-3d}
+@media(max-width:760px){.hero>div:first-child{transform:none}.card,.social,.music{transform:none!important}.halo{transform:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -49,6 +72,17 @@ footer{padding:30px 0 42px;border-top:1px solid var(--line);color:#777781;font-s
 <footer><div class="shell foot"><span>© <span id="year"></span> <b>MR. PERFECT YADAV</b>. All rights reserved.</span><span>राधे राधे ❤️</span></div></footer>
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');nav.querySelectorAll('a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));document.getElementById('year').textContent=new Date().getFullYear();
+
+document.querySelectorAll('.card,.social,.music,.halo').forEach(el=>{
+  el.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch'||window.matchMedia('(max-width:760px)').matches)return;
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    const rx=(.5-y)*10,ry=(x-.5)*12;
+    el.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-4px)';
+  });
+  el.addEventListener('pointerleave',()=>{el.style.transform=''});
+});
+
 </script>
 </body>
 </html>
