@@ -241,6 +241,23 @@ button:focus-visible,.btn:focus-visible{outline:2px solid #ffe3a0!important;outl
 @media(prefers-reduced-motion:reduce){#social .social,#social .social .icon{transition:none}}
 
 </style>
+
+<style id="mpy-advanced-layer">
+:root{scroll-padding-top:90px}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button,input,textarea,select{ -webkit-tap-highlight-color:transparent }
+:focus-visible{outline:2px solid #ffd47a!important;outline-offset:4px}
+::selection{background:#ff9b32;color:#180b06}
+#mpy-progress{position:fixed;z-index:9999;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#ff3b22,#ff9b32,#ffe08a);box-shadow:0 0 14px #ff7138;pointer-events:none}
+#mpy-top{position:fixed;right:20px;bottom:22px;z-index:9998;width:46px;height:46px;border:1px solid #ffb45c!important;border-radius:50%!important;background:linear-gradient(145deg,#ffbd63,#e94b2e)!important;color:#210d07!important;font-size:20px;font-weight:900;box-shadow:0 5px 0 #762319,0 12px 28px #0009!important;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+#mpy-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.mpy-live{display:inline-flex;align-items:center;gap:7px;color:#ffc47c;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase}
+.mpy-live:before{content:"";width:7px;height:7px;border-radius:50%;background:#65e6a2;box-shadow:0 0 12px #65e6a2;animation:mpyPulse 1.8s infinite}
+@keyframes mpyPulse{50%{opacity:.35;transform:scale(.72)}}
+@media(max-width:640px){#mpy-top{right:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#mpy-top,.mpy-live:before{transition:none;animation:none}}
+</style>
 </head>
 <body>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
@@ -287,6 +304,14 @@ for(let i=0;i<30;i++){const d=document.createElement('i');d.className='dust';d.s
 document.querySelectorAll('.hero>div,.content .section-head,.content .card,.content .social,.content .music').forEach(el=>el.classList.add('reveal'));
 if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
 
+</script>
+<div id="mpy-progress" aria-hidden="true"></div><button id="mpy-top" type="button" aria-label="ऊपर जाएँ" title="Back to top">↑</button>
+<script id="mpy-advanced-script">
+(()=>{const bar=document.getElementById('mpy-progress'),topBtn=document.getElementById('mpy-top');if(!bar||!topBtn)return;
+let ticking=false;const update=()=>{const d=document.documentElement,max=d.scrollHeight-innerHeight,p=max>0?Math.min(100,scrollY/max*100):0;bar.style.width=p+'%';topBtn.classList.toggle('is-visible',scrollY>420);ticking=false};
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});addEventListener('resize',update,{passive:true});topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));update();
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const n=document.querySelector(a.getAttribute('href'));if(n)n.setAttribute('tabindex','-1')}));
+})();
 </script>
 </body>
 </html>
