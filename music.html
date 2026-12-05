@@ -134,7 +134,23 @@ a,button,input,textarea,select{ -webkit-tap-highlight-color:transparent }
 header{max-width:760px;margin:auto}main{padding-bottom:20px}.tabs{position:sticky;top:8px;z-index:4;padding:7px;border:1px solid #ff9b3240;border-radius:30px;background:#10140fee;backdrop-filter:blur(14px)}.tab{flex:1}.panel{box-shadow:0 16px 36px #0006,inset 0 1px #ffffff12}.search input:focus{border-color:#ffad55;box-shadow:0 0 0 3px #ff9b3220}.song{gap:10px}.song .cover{width:46px;height:46px}.song button{white-space:nowrap;padding:9px 12px}.song:nth-child(odd){background:#ffffff04;border-radius:12px;padding-left:8px;padding-right:8px}.upload{border:1px solid #ffb45c;background:linear-gradient(135deg,#302016,#1c1714);box-shadow:0 7px 20px #0006}#now{box-shadow:0 -14px 40px #0009;border-top-color:#ff9b3266}.progress{height:5px;cursor:pointer}.player-extras{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:9px}.player-extras button{padding:7px 11px;min-height:32px;font-size:10px}.player-extras button[aria-pressed="true"]{background:linear-gradient(135deg,#ffe5a0,#ff9c45)!important;color:#29100b!important}.player-extras label{display:flex;align-items:center;gap:6px;color:#d8c3a3;font:800 9px ui-monospace,monospace}.player-extras input{width:76px;accent-color:#ff9b32}.player-extras select{max-width:68px;padding:6px;border:1px solid #ff9b3266;border-radius:8px;background:#211711;color:#fff}.player-status{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:#ffbd76;font:800 9px ui-monospace,monospace;letter-spacing:1px}.player-status button{padding:5px 9px;min-height:26px;font-size:9px}#now .cover{background:radial-gradient(circle at 30% 20%,#ffe5a0,#ff7b36 55%,#8d241d);box-shadow:0 0 20px #ff8a3540}#trackTitle{color:#fff0d0}#trackArtist{color:#c8b9a8}#now .nowinner{padding-bottom:2px}
 @media(max-width:560px){body{padding-bottom:220px}#now{padding-top:9px}.player-extras{gap:7px}.player-extras label{font-size:8px}.player-extras input{width:58px}.controls{gap:24px}.player-status{font-size:8px}}
 </style>
-</head>
+
+<style id="mpy-studio-upgrade">
+.studio-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.studio-card{padding:16px;border:1px solid #ff9b3240;border-radius:18px;background:linear-gradient(145deg,#211911,#111216);min-width:0}
+.studio-card h3{font-size:14px;margin:0 0 10px;color:#ffe0a3}
+.studio-card p{font-size:11px;color:#b9aa96;line-height:1.6;margin:8px 0}
+.studio-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.studio-row button,.studio-row select,.studio-row input{min-height:36px}
+.studio-row input,.studio-row select{min-width:0;flex:1;padding:9px;border:1px solid #ff9b324d;border-radius:10px;background:#151515;color:#fff}
+.studio-list{display:grid;gap:7px;max-height:220px;overflow:auto}
+.studio-item{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px;border-radius:10px;background:#ffffff08;font-size:12px}
+.studio-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio-item button{padding:6px 9px;min-height:30px;font-size:10px}
+#mpy-visualizer{width:100%;height:54px;display:block;border-radius:12px;background:#090909;margin-top:10px}
+.studio-badge{font:800 9px ui-monospace,monospace;letter-spacing:1px;color:#ffbd76}
+@media(max-width:560px){.studio-tools{grid-template-columns:1fr}.studio-card{padding:13px}}
+</style></head>
 <body>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
 <div class="holo-overlay" aria-hidden="true"><i class="holo-corner tl"></i><i class="holo-corner tr"></i><i class="holo-corner bl"></i><i class="holo-corner br"></i></div>
@@ -162,7 +178,15 @@ header{max-width:760px;margin:auto}main{padding-bottom:20px}.tabs{position:stick
 </section>
 
 <p class="note">Online playback ke liye internet zaroori hai. Local MP3 files aapke phone par hi rehti hain. Sirf wahi audio stream karein jiske liye aapke paas sunne ka adhikar ho.</p>
-</main>
+
+<section class="studio-tools" id="studioTools">
+ <article class="studio-card"><h3>♥ Favourites & Saved Mix</h3><div class="studio-row"><button id="favCurrent" type="button">♡ Add current</button><button id="saveMix" type="button">Save queue</button><button id="restoreMix" type="button">Load queue</button></div><div id="favList" class="studio-list"><p>Favourite songs yahan dikhenge.</p></div></article>
+ <article class="studio-card"><h3>♫ Lyrics Finder</h3><div class="studio-row"><input id="lyricsArtist" placeholder="Artist"><input id="lyricsTitle" placeholder="Song title"><button id="findLyrics" type="button">Find</button></div><div id="lyricsResult"><p>Song ke lyrics available hone par yahan dikhenge.</p></div></article>
+ <article class="studio-card"><h3>⏱ Sleep Timer</h3><div class="studio-row"><select id="sleepMinutes"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select><button id="startSleep" type="button">Start</button><button id="stopSleep" type="button">Cancel</button></div><p id="sleepStatus">Timer off</p></article>
+ <article class="studio-card"><h3>◉ Audio Visualizer & Theme</h3><div class="studio-row"><button id="visualToggle" type="button" aria-pressed="false">Visualizer ON</button><select id="themeSelect"><option value="fire">JARVIS Fire</option><option value="gold">Gold</option><option value="emerald">Emerald</option><option value="violet">Violet</option></select></div><canvas id="mpy-visualizer" width="640" height="90"></canvas><p id="visualStatus">Visualizer audio play hone par active hoga.</p></article>
+ <article class="studio-card"><h3>⌨ Quick Controls</h3><p>Space: Play/Pause · ←/→: 10 sec seek · N: Next · P: Previous · M: Mute</p><div class="studio-row"><button id="muteToggle" type="button">Mute / Unmute</button><button id="pipInfo" type="button">Player info</button></div><p id="playerInfo" class="studio-badge">READY · MPY MUSIC STUDIO</p></article>
+ <article class="studio-card"><h3>📲 Install & Library</h3><p>Browser menu se “Add to Home Screen” karke app ki tarah kholen. Local MP3 phone se select karein; files server par upload nahi hoti.</p><div class="studio-row"><button id="installHint" type="button">Install guide</button><button id="clearFavs" type="button">Clear favourites</button></div><p id="installStatus"></p></article>
+</section></main>
 <div id="now"><div class="nowinner"><div class="row"><div class="cover">♫</div><div class="info"><b id="trackTitle">No song selected</b><small id="trackArtist">Choose online music or local MP3</small></div></div><audio id="audio" preload="metadata"></audio><input class="progress" id="seek" type="range" min="0" max="100" value="0"><div class="time"><span id="elapsed">0:00</span><span id="duration">0:00</span></div><div class="controls"><button id="back" aria-label="Previous track" title="Previous">⏮</button><button class="play" id="toggle" aria-label="Play">▶</button><button id="forward" aria-label="Next track" title="Next">⏭</button></div><div class="player-extras"><button id="shuffle" type="button" aria-pressed="false">⤨ Shuffle OFF</button><button id="repeat" type="button" aria-pressed="false">↻ Repeat OFF</button><label>VOL <input id="volume" type="range" min="0" max="1" step=".01" value="1"></label><label>SPEED <select id="speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value=".75">0.75×</option></select></label></div><div class="player-status"><span id="queueStatus">QUEUE · 0 TRACKS</span><button id="clearQueue" type="button">CLEAR QUEUE</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id), audio=$('audio');let playlist=[],index=-1,localUrls=[];
@@ -219,4 +243,32 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
  updateQueue();
 })();
 </script>
-</body></html>
+
+<script id="mpy-studio-engine">
+(()=> {
+ const $=id=>document.getElementById(id), audio=$('audio');
+ const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('mpy_'+k))??d}catch{return d}};
+ const write=(k,v)=>{try{localStorage.setItem('mpy_'+k,JSON.stringify(v))}catch{}};
+ let favs=read('favourites',[]), sleep=null, ctx=null, analyser=null, source=null, raf=0, viz=true;
+ const current=()=>typeof index!=='undefined'&&index>=0&&playlist[index]?playlist[index]:null;
+ const renderFavs=()=>{const box=$('favList');box.replaceChildren();if(!favs.length){box.textContent='Abhi favourites nahi hain.';return}favs.forEach((t,i)=>{const row=document.createElement('div');row.className='studio-item';const name=document.createElement('span');name.textContent=t.title+' — '+(t.artist||'Unknown');const b=document.createElement('button');b.textContent='PLAY';b.onclick=()=>{playlist=[...favs];index=i;playTrack(favs[i])};row.append(name,b);box.append(row)})};
+ $('favCurrent').onclick=()=>{const t=current();if(!t){$('playerInfo').textContent='Pehle koi song play karein';return}if(!favs.some(x=>x.url===t.url)){favs.push({title:t.title,artist:t.artist||'',url:t.url});write('favourites',favs);renderFavs()}$('favCurrent').textContent='♥ Saved'};
+ $('saveMix').onclick=()=>{const safe=(playlist||[]).filter(t=>t.url&&!t.url.startsWith('blob:'));write('mix',safe);$('playerInfo').textContent='SAVED · '+safe.length+' TRACKS'};
+ $('restoreMix').onclick=()=>{const mix=read('mix',[]);if(!mix.length){$('playerInfo').textContent='No saved online mix';return}playlist=mix;index=0;showSongs(playlist,$('results'));playTrack(playlist[0]);$('playerInfo').textContent='LOADED · '+mix.length+' TRACKS'};
+ $('clearFavs').onclick=()=>{favs=[];write('favourites',favs);renderFavs()};
+ $('findLyrics').onclick=async()=>{const artist=$('lyricsArtist').value.trim(),title=$('lyricsTitle').value.trim()||$('trackTitle').textContent,box=$('lyricsResult');if(!title||title==='No song selected'){box.textContent='Song title dalein.';return}box.textContent='Lyrics dhoondh rahe hain…';try{const u='https://lrclib.net/api/get?track_name='+encodeURIComponent(title)+'&artist_name='+encodeURIComponent(artist);const r=await fetch(u);if(!r.ok)throw Error();const d=await r.json();const p=document.createElement('pre');p.style.cssText='white-space:pre-wrap;max-height:240px;overflow:auto;color:#f4dfbd;font:12px/1.7 inherit';p.textContent=d.plainLyrics||d.syncedLyrics||'Lyrics nahi mile.';box.replaceChildren(p)}catch{box.textContent='Is gaane ke lyrics nahi mile. Artist aur title check karein.'}};
+ $('startSleep').onclick=()=>{clearTimeout(sleep);const mins=Number($('sleepMinutes').value);$('sleepStatus').textContent='Playback '+mins+' minute mein rukega.';sleep=setTimeout(()=>{audio.pause();$('sleepStatus').textContent='Sleep timer complete';sleep=null},mins*60000)};
+ $('stopSleep').onclick=()=>{clearTimeout(sleep);sleep=null;$('sleepStatus').textContent='Timer cancelled'};
+ $('muteToggle').onclick=()=>{audio.muted=!audio.muted;$('muteToggle').textContent=audio.muted?'Unmute':'Mute / Unmute'};
+ $('pipInfo').onclick=()=>{$('playerInfo').textContent=(current()?.title||'NO TRACK')+' · '+(audio.paused?'PAUSED':'PLAYING')};
+ $('installHint').onclick=()=>{$('installStatus').textContent='Android Chrome: ⋮ menu → Add to Home screen / Install app. iPhone Safari: Share → Add to Home Screen.'};
+ $('themeSelect').onchange=e=>{const colors={fire:['#ff3b22','#ff9b32'],gold:['#e8bd72','#fff0b9'],emerald:['#19d38a','#a5ffd6'],violet:['#a78bfa','#e9d5ff']};const c=colors[e.target.value];document.documentElement.style.setProperty('--jy-red',c[0]);document.documentElement.style.setProperty('--jy-orange',c[1]);document.documentElement.style.setProperty('--hud-red',c[0]);document.documentElement.style.setProperty('--hud-amber',c[1]);write('theme',e.target.value)};
+ const savedTheme=read('theme','fire');$('themeSelect').value=savedTheme;$('themeSelect').dispatchEvent(new Event('change'));
+ function draw(){if(!viz||!analyser){raf=requestAnimationFrame(draw);return}const canvas=$('mpy-visualizer'),g=canvas.getContext('2d'),data=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(data);g.clearRect(0,0,canvas.width,canvas.height);const step=Math.max(1,Math.floor(data.length/64));for(let i=0;i<64;i++){const h=data[i*step]/255*canvas.height;g.fillStyle='hsl('+(18+i*.55)+' 95% 58%)';g.fillRect(i*10,canvas.height-h,6,h)}raf=requestAnimationFrame(draw)}
+ $('visualToggle').onclick=()=>{viz=!viz;$('visualToggle').setAttribute('aria-pressed',String(viz));$('visualToggle').textContent=viz?'Visualizer ON':'Visualizer OFF';if(!viz){const c=$('mpy-visualizer').getContext('2d');c.clearRect(0,0,640,90)}};
+ audio.addEventListener('play',()=>{try{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();analyser=ctx.createAnalyser();source=ctx.createMediaElementSource(audio);source.connect(analyser);analyser.connect(ctx.destination);analyser.fftSize=128}ctx.resume();if(!raf)draw();$('visualStatus').textContent='LIVE · AUDIO ANALYSIS'}catch{$('visualStatus').textContent='Visualizer is not supported in this browser.'}});
+ audio.addEventListener('pause',()=>{$('visualStatus').textContent='PAUSED'});
+ document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(e.code==='KeyN')$('forward').click();if(e.code==='KeyP')$('back').click();if(e.code==='KeyM')$('muteToggle').click()});
+ renderFavs();
+})();
+</script></body></html>
