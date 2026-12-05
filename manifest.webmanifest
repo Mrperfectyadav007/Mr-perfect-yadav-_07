@@ -1,0 +1,19 @@
+{
+  "name": "MR. PERFECT YADAV",
+  "short_name": "MR PERFECT",
+  "description": "Official personal social hub",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "lang": "hi",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
