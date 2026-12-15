@@ -34,6 +34,21 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
 .focuspanel{grid-column:span 7;text-align:center}
 .focus-time{font-size:clamp(48px,9vw,76px);font-weight:900;letter-spacing:3px;color:var(--gold);font-variant-numeric:tabular-nums;padding:18px 0 4px}
 .quicktools{grid-column:span 5}
+.taskpanel{grid-column:span 12}
+.taskbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px}
+.tasklist{display:grid;gap:9px;margin-top:14px}
+.taskitem{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#ffffff06}
+.taskitem.done{opacity:.62}
+.taskitem.done .taskname{text-decoration:line-through}
+.taskcheck{width:19px;height:19px;accent-color:#e9a64f;flex:0 0 auto}
+.taskmeta{min-width:0;flex:1}
+.taskname{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.taskdue{font-size:10px;color:var(--muted);margin-top:3px}
+.taskdelete{border:0;background:transparent;color:#ff9b75;padding:7px}
+.taskprogress{height:7px;background:#ffffff12;border-radius:20px;overflow:hidden;margin-top:13px}
+.taskprogress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .25s}
+.tasksummary{font-size:11px;color:var(--muted);margin-top:7px}
+@media(max-width:560px){.taskbar{grid-template-columns:1fr 1fr}.taskbar .taskinput{grid-column:1/-1}}
 .light-mode{color-scheme:light;background:linear-gradient(145deg,#fffaf2,#f0e5d5)!important;color:#261b12}
 .light-mode .topbar{background:rgba(255,250,242,.92)}
 .light-mode .panel,.light-mode .stat,.light-mode .launch,.light-mode .note{background:rgba(255,255,255,.82);color:#261b12}
@@ -82,6 +97,17 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
 <button class="launch" id="copyTime" type="button"><b>◷ COPY TIME</b><small>वर्तमान समय कॉपी करें</small></button>
 <button class="launch" id="sharePage" type="button"><b>↗ SHARE PAGE</b><small>Dashboard शेयर करें</small></button>
 </div></section>
+<section class="panel taskpanel">
+<div class="panelhead"><h2>☑ DAILY TASK MANAGER</h2><span class="tag">YOUR PRODUCTIVITY</span></div>
+<div class="taskbar">
+<input class="field taskinput" id="taskInput" maxlength="140" placeholder="आज का काम लिखें…">
+<input class="field" id="taskDue" type="date" aria-label="काम की अंतिम तारीख">
+<button class="btn" id="addTask">+ ADD TASK</button>
+</div>
+<div class="taskprogress"><span id="taskProgress"></span></div>
+<div class="tasksummary" id="taskSummary">0 काम · 0 पूरे</div>
+<div class="tasklist" id="taskList" aria-live="polite"></div>
+</section>
 <section class="panel quickpanel">
 <div class="panelhead"><h2>▦ QUICK LAUNCH</h2><span class="tag">SMART HUB</span></div>
 <div class="launchgrid">
@@ -103,7 +129,7 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
 </section>
 <details class="panel settings"><summary>⚙ AI BACKEND SETTINGS / कनेक्शन सेट करें</summary><div class="settingsbody"><div><label for="apiBase">आपके deployed AI server का HTTPS Base URL</label><input class="field" id="apiBase" type="url" placeholder="https://your-ai-server.example.com"></div><button class="btn" id="saveApi">Save & Test</button><p>यह URL आपके FastAPI backend का root URL होना चाहिए — अंत में /chat न जोड़ें। Server में GEMINI_API_KEY को hosting secrets में सेट करें। वेबसाइट में API key कभी न डालें।</p><p id="apiHelp">Backend उपलब्ध न होने पर Chat और Planner offline रहेंगे। आपका मौजूदा server /chat और /agent/plan endpoints देता है।</p></div></details>
 </section>
-<div class="footer">MR. PERFECT YADAV · MASTER AI DASHBOARD · BUILT WITH PRIVACY & SAFETY IN MIND</div>
+<div class="footer">MR. PERFECT YADAV · MASTER SMART DASHBOARD · BUILT WITH PRIVACY & SAFETY IN MIND</div>
 </main><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=> {
@@ -121,7 +147,7 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
  function renderNotes(){const items=getNotes();$('noteCount').textContent=items.length;$('notes').innerHTML='';if(!items.length){const p=document.createElement('p');p.className='hint';p.textContent='अभी कोई नोट सेव नहीं है।';$('notes').append(p);return;}items.slice(0,12).forEach((n,i)=>{const box=document.createElement('article');box.className='note';const del=document.createElement('button');del.textContent='हटाएँ';del.setAttribute('aria-label','नोट हटाएँ');del.onclick=()=>{const a=getNotes();a.splice(i,1);localStorage.setItem(NOTES_KEY,JSON.stringify(a));renderNotes()};const title=document.createElement('strong');title.textContent=n.title;const body=document.createElement('p');body.textContent=n.body;box.append(del,title,body);$('notes').append(box);});}
  function addMessage(text,role){const node=document.createElement('div');node.className='msg '+role;node.textContent=text;$('messages').append(node);$('messages').scrollTop=$('messages').scrollHeight;return node;}
  async function request(path,payload){const base=apiBase();if(!base)throw new Error('पहले AI Backend URL सेट करें।');const response=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout?AbortSignal.timeout(50000):undefined});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.detail||('Server error '+response.status));return data;}
- async function testApi(){const base=apiBase();if(!base){$('ai').textContent='NOT SET';$('aiNote').textContent='Backend URL सेट करें';return;}try{const res=await fetch(base+'/health',{signal:AbortSignal.timeout?AbortSignal.timeout(10000):undefined});if(!res.ok)throw new Error('HTTP '+res.status);$('ai').textContent='CONNECTED';$('aiNote').textContent='AI server healthy';}catch(e){$('ai').textContent='OFFLINE';$('aiNote').textContent='URL या server जाँचें';}}
+ async function testApi(){return;}
  async function sendChat(){const q=$('prompt').value.trim();if(!q)return;if(!apiBase()){toast('पहले AI Backend URL सेट करें');document.querySelector('.settings').open=true;return;}$('prompt').value='';addMessage(q,'user');const wait=addMessage('JARVIS जवाब तैयार कर रहा है…','bot');$('send').disabled=true;try{const data=await request('/chat',{message:q,history:history});const answer=safeText(data.reply||'AI से जवाब नहीं मिला।');wait.textContent=answer;history.push({role:'user',content:q},{role:'assistant',content:answer});history=history.slice(-12);sessionStorage.setItem(HISTORY_KEY,JSON.stringify(history));}catch(e){wait.textContent='कनेक्शन समस्या: '+e.message;}finally{$('send').disabled=false;$('prompt').focus();}}
  function renderPlan(data){const root=$('planResult');root.innerHTML='';const add=(title,content)=>{const box=document.createElement('div');box.className='planbox';const h=document.createElement('strong');h.textContent=title;box.append(h);if(Array.isArray(content)){const ol=document.createElement('ol');content.forEach(x=>{const li=document.createElement('li');li.textContent=safeText(x);ol.append(li)});box.append(ol);}else{const p=document.createElement('p');p.textContent=safeText(content);box.append(p);}root.append(box);};add('समझा गया',data.understood||data.reply||'');if(data.steps?.length)add('योजना के चरण',data.steps);if(data.tools?.length)add('प्रस्तावित टूल',data.tools.join(' · '));if(data.limitations?.length)add('सीमाएँ',data.limitations);add('अनुमति स्थिति',data.needs_confirmation?'कुछ कदमों से पहले आपकी स्पष्ट अनुमति आवश्यक होगी।':'यह केवल योजना है; कोई काम execute नहीं हुआ।');}
  async function makePlan(){const command=$('command').value.trim();if(!command)return toast('पहले अपना काम लिखें।');if(!apiBase()){toast('पहले AI Backend URL सेट करें');document.querySelector('.settings').open=true;return;}$('makePlan').disabled=true;$('planResult').textContent='योजना बन रही है…';try{const data=await request('/agent/plan',{command});renderPlan(data);}catch(e){$('planResult').textContent='Planner कनेक्शन समस्या: '+e.message;}finally{$('makePlan').disabled=false;}}
@@ -129,6 +155,35 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
  $('makePlan').onclick=makePlan;$('clearPlan').onclick=()=>{$('command').value='';$('planResult').textContent='योजना साफ़ कर दी गई।';};
  $('saveNote').onclick=()=>{const title=$('noteTitle').value.trim()||'बिना शीर्षक',body=$('noteBody').value.trim();if(!body)return toast('नोट खाली है।');const items=getNotes();items.unshift({title,body,createdAt:new Date().toISOString()});localStorage.setItem(NOTES_KEY,JSON.stringify(items.slice(0,50)));$('noteTitle').value='';$('noteBody').value='';renderNotes();toast('नोट सेव हो गया।');};
  $('apiBase').value=apiBase();$('saveApi').onclick=()=>{const value=cleanBase($('apiBase').value);if(value&&!/^https:\/\//i.test(value))return toast('सुरक्षा के लिए HTTPS URL इस्तेमाल करें।');if(value)localStorage.setItem(API_KEY,value);else localStorage.removeItem(API_KEY);testApi().then(()=>toast('Backend settings अपडेट हो गईं।'));};
+
+
+ const TASKS_KEY='mpy_master_tasks';
+ const getTasks=()=>{try{const a=JSON.parse(localStorage.getItem(TASKS_KEY)||'[]');return Array.isArray(a)?a:[]}catch{return []}};
+ const saveTasks=a=>localStorage.setItem(TASKS_KEY,JSON.stringify(a));
+ function renderTasks(){
+  const tasks=getTasks(),done=tasks.filter(t=>t.done).length;
+  $('taskSummary').textContent=tasks.length+' काम · '+done+' पूरे · '+(tasks.length?Math.round(done/tasks.length*100):0)+'% complete';
+  $('taskProgress').style.width=(tasks.length?done/tasks.length*100:0)+'%';
+  const list=$('taskList');list.innerHTML='';
+  if(!tasks.length){const empty=document.createElement('p');empty.className='hint';empty.textContent='अभी कोई काम नहीं जोड़ा गया है।';list.append(empty);return;}
+  tasks.forEach(task=>{
+   const row=document.createElement('div');row.className='taskitem'+(task.done?' done':'');
+   const check=document.createElement('input');check.type='checkbox';check.className='taskcheck';check.checked=!!task.done;check.setAttribute('aria-label','काम पूरा हुआ');check.onchange=()=>{const a=getTasks(),t=a.find(x=>x.id===task.id);if(t)t.done=check.checked;saveTasks(a);renderTasks();};
+   const meta=document.createElement('div');meta.className='taskmeta';
+   const name=document.createElement('div');name.className='taskname';name.textContent=task.text;
+   const due=document.createElement('div');due.className='taskdue';due.textContent=task.due?'अंतिम तारीख: '+new Date(task.due+'T00:00:00').toLocaleDateString('hi-IN'):'कोई अंतिम तारीख नहीं';
+   meta.append(name,due);
+   const del=document.createElement('button');del.className='taskdelete';del.type='button';del.textContent='हटाएँ';del.setAttribute('aria-label','काम हटाएँ');del.onclick=()=>{saveTasks(getTasks().filter(x=>x.id!==task.id));renderTasks();toast('काम हटा दिया गया।');};
+   row.append(check,meta,del);list.append(row);
+  });
+ }
+ function addTask(){
+  const input=$('taskInput'),text=input.value.trim();if(!text)return toast('पहले काम लिखें।');
+  const tasks=getTasks();tasks.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),text,due:$('taskDue').value,done:false});
+  saveTasks(tasks.slice(0,100));input.value='';$('taskDue').value='';renderTasks();toast('नया काम सेव हो गया।');
+ }
+ $('addTask').onclick=addTask;$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask();});
+ renderTasks();
 
  let focusSeconds=1500,focusInterval=null;
  const showFocus=()=>{const m=String(Math.floor(focusSeconds/60)).padStart(2,'0'),s=String(focusSeconds%60).padStart(2,'0');$('focusClock').textContent=m+':'+s;};
@@ -142,7 +197,7 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
  $('sharePage').onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);toast('लिंक कॉपी हो गया।');}}catch(e){if(e.name!=='AbortError')toast('Share उपलब्ध नहीं।');}};
  if(localStorage.getItem('mpy_dashboard_theme')==='light')document.body.classList.add('light-mode');showFocus();
 
- addEventListener('online',updateDevice);addEventListener('offline',updateDevice);updateClock();setInterval(updateClock,1000);updateDevice();renderNotes();testApi();
+ addEventListener('online',updateDevice);addEventListener('offline',updateDevice);updateClock();setInterval(updateClock,1000);updateDevice();renderNotes();
  if(history.length){history.forEach(m=>addMessage(m.content,m.role==='user'?'user':'bot'));}
 })();
 </script>
