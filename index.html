@@ -668,7 +668,8 @@ footer{padding:34px 0 46px}
 <header><div class="shell" style="display:flex;align-items:center;justify-content:space-between"><a class="logo" href="#home">MR. PERFECT <b>YADAV</b></a><button class="menu" id="menu" aria-label="Open menu">☰</button><nav id="nav"><a class="active" href="#home">Home</a><a href="#all-links">All Links</a><a href="./dashboard.html">Master AI Dashboard</a><a href="#about">Introduction</a><a href="#social">Social Pages</a><a href="#music">Music Bot</a><a href="jarvis.html">JARVIS AI</a><a href="music.html">Music Player</a><a href="trending.html">Trending Songs</a></nav></div></header>
 <main class="shell">
 <section class="hero" id="home">
-<div><div class="eyebrow">Welcome to my official space</div><h1>MR. PERFECT<br><span>YADAV.</span></h1><p class="lead">राधे राधे! स्वागत है मेरी आधिकारिक वेबसाइट पर। यहाँ आप मेरे बारे में जान सकते हैं, मेरे सोशल मीडिया पेज से जुड़ सकते हैं और मेरे Music Bot का आनंद ले सकते हैं।</p><div class="actions"><a class="btn gold" href="#about">मेरे बारे में जानें ↗</a><a class="btn" href="#social">मेरे सोशल पेज</a></div>
+<div><div class="eyebrow">Welcome to my official space</div>
+<div class="mpy-live-bar" aria-label="Live local time"><span class="mpy-live-dot"></span><span class="mpy-live-label">LIVE</span><span class="mpy-live-divider"></span><span id="mpy-hero-clock">--:--:--</span><span id="mpy-hero-date">Loading local time…</span></div><h1>MR. PERFECT<br><span>YADAV.</span></h1><p class="lead">राधे राधे! स्वागत है मेरी आधिकारिक वेबसाइट पर। यहाँ आप मेरे बारे में जान सकते हैं, मेरे सोशल मीडिया पेज से जुड़ सकते हैं और मेरे Music Bot का आनंद ले सकते हैं।</p><div class="actions"><a class="btn gold" href="#about">मेरे बारे में जानें ↗</a><a class="btn" href="#social">मेरे सोशल पेज</a></div>
 <div class="mpy-home-search" role="search" aria-label="वेबसाइट में खोजें">
  <span class="mpy-search-mark">⌕</span>
  <input id="mpy-home-search-input" type="search" placeholder="इस वेबसाइट में खोजें… (जैसे Instagram, Music, JARVIS)" aria-label="वेबसाइट में खोजें">
@@ -953,5 +954,24 @@ else status.textContent='इस पेज पर "'+q+'" नहीं मिल�
 }
 btn.addEventListener('click',search);input.addEventListener('keydown',e=>{if(e.key==='Enter')search();});
 })();
-</script></body>
+</script>
+<style id="mpy-live-hero-polish">
+.mpy-live-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:max-content;max-width:100%;margin-top:18px;padding:9px 13px;border:1px solid rgba(255,158,66,.35);border-radius:999px;background:linear-gradient(110deg,rgba(255,91,43,.13),rgba(255,190,90,.055));box-shadow:0 8px 26px #0005,inset 0 1px #ffffff12;color:#f4d7ad;font-size:10px;letter-spacing:.8px;backdrop-filter:blur(12px)}
+.mpy-live-dot{width:7px;height:7px;border-radius:50%;background:#63e6a1;box-shadow:0 0 0 4px #63e6a122,0 0 14px #63e6a1;animation:mpyLivePulse 1.8s ease-in-out infinite}
+.mpy-live-label{font-weight:900;color:#80edb2;letter-spacing:1.5px}
+.mpy-live-divider{height:15px;width:1px;background:#e8bd7255}
+#mpy-hero-clock{font-weight:800;color:#ffe1a6;font-variant-numeric:tabular-nums;letter-spacing:1px}
+#mpy-hero-date{color:#c9bdad}
+@keyframes mpyLivePulse{50%{opacity:.55;box-shadow:0 0 0 7px #63e6a10d,0 0 18px #63e6a1}}
+@media(max-width:760px){.mpy-live-bar{margin-top:15px;gap:8px;font-size:9px;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){.mpy-live-dot{animation:none}}
+</style>
+<script id="mpy-live-hero-clock">
+(()=>{const clock=document.getElementById('mpy-hero-clock'),date=document.getElementById('mpy-hero-date');if(!clock||!date)return;
+const update=()=>{const now=new Date();clock.textContent=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});date.textContent=now.toLocaleDateString('hi-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});};
+update();setInterval(update,1000);
+})();
+</script>
+
+</body>
 </html>
