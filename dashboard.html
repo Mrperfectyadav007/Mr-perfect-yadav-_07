@@ -251,7 +251,8 @@ Type "help" to view available commands.</div>
   else if(cmd==='clear'){cyberOut.textContent='[CLEAR] Terminal view cleared. Type help for commands.';}
   else{logCyber('[DENIED] Unknown demo command. Type "help".');}
  });
-\n addEventListener('online',()=>{$('cyberNet').textContent='ONLINE';updateDevice();});addEventListener('offline',()=>{$('cyberNet').textContent='OFFLINE';updateDevice();});addEventListener('offline',updateDevice);updateClock();setInterval(updateClock,1000);updateDevice();renderNotes();
+
+ addEventListener('online',()=>{$('cyberNet').textContent='ONLINE';updateDevice();});addEventListener('offline',()=>{$('cyberNet').textContent='OFFLINE';updateDevice();});updateClock();setInterval(updateClock,1000);updateDevice();renderNotes();
  if(history.length){history.forEach(m=>addMessage(m.content,m.role==='user'?'user':'bot'));}
 })();
 </script>
