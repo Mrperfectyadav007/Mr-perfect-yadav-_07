@@ -54,6 +54,25 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
 .light-mode .panel,.light-mode .stat,.light-mode .launch,.light-mode .note{background:rgba(255,255,255,.82);color:#261b12}
 .light-mode .field{background:#fff;color:#261b12}
 @media(max-width:820px){.focuspanel,.quicktools{grid-column:span 12}}
+
+/* CYBER HUD VISUAL LAYER */
+.cybergrid{grid-column:span 12;display:grid;grid-template-columns:1.1fr 1.9fr;gap:16px}
+.radarbox{min-height:270px;display:grid;place-items:center;position:relative;overflow:hidden}
+.radar{width:min(230px,65vw);aspect-ratio:1;border:1px solid #ff9b4b88;border-radius:50%;position:relative;background:repeating-radial-gradient(circle,transparent 0 25px,#ff9a3c25 26px 27px),linear-gradient(90deg,transparent 49.7%,#ff9a3c55 50%,transparent 50.3%),linear-gradient(transparent 49.7%,#ff9a3c55 50%,transparent 50.3%);box-shadow:0 0 35px #ff682522,inset 0 0 30px #ff682511}
+.radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 78%,#ff6b2c66 95%,transparent);animation:radarSpin 5s linear infinite}
+.radar:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#ffd47b;left:68%;top:29%;box-shadow:0 0 14px 5px #ff8b3c;animation:ping 2s infinite}
+@keyframes radarSpin{to{transform:rotate(360deg)}}@keyframes ping{50%{box-shadow:0 0 4px 1px #ff8b3c}}
+.radarlabel{position:absolute;bottom:15px;font-size:9px;letter-spacing:2px;color:#ffbd77}
+.terminalbox{min-height:270px;background:#050807;border:1px solid #5d432c;border-radius:15px;padding:13px;display:flex;flex-direction:column;box-shadow:inset 0 0 35px #ff7b1208}
+.termhead{display:flex;justify-content:space-between;color:#ffb36b;font-size:10px;letter-spacing:1.5px;border-bottom:1px solid #553b27;padding-bottom:9px}
+.termout{flex:1;min-height:175px;max-height:220px;overflow:auto;color:#a7e7b4;font:12px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap;padding:9px 2px}
+.termline{display:flex;gap:8px;align-items:center;color:#ffad62;font:12px ui-monospace,Consolas,monospace}
+.termline input{min-width:0;flex:1;background:transparent;border:0;color:#f7e5c9;outline:0;font:inherit}
+.termhint{font-size:9px;color:#7d786f;margin-top:6px}
+.cybermetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.cybermetric{border:1px solid var(--line);border-radius:11px;padding:9px;background:#ffffff05}
+.cybermetric b{display:block;color:var(--gold);font-size:14px}.cybermetric small{color:var(--muted);font-size:9px}
+@media(max-width:760px){.cybergrid{grid-template-columns:1fr}.radarbox{min-height:235px}}
 </style>
 </head>
 <body>
@@ -67,6 +86,23 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
 <div class="stat"><div class="statlabel">DEVICE</div><div class="statvalue" id="device">Browser</div><div class="statnote" id="screen">Screen information</div></div>
 <div class="stat"><div class="statlabel">SAVED NOTES</div><div class="statvalue" id="noteCount">0</div><div class="statnote">इस ब्राउज़र में निजी नोट्स</div></div>
 </div>
+
+<section class="cybergrid" aria-label="Cyber command interface">
+ <div class="panel radarbox"><div class="radar" aria-label="Decorative animated radar display"></div><div class="radarlabel">LOCAL HUD / VISUAL SIMULATION</div></div>
+ <div class="panel">
+  <div class="panelhead"><h2>⌁ CYBER COMMAND TERMINAL</h2><span class="tag">LOCAL MODE</span></div>
+  <div class="terminalbox">
+   <div class="termhead"><span>MPY://COMMAND_LINE</span><span>● SECURE UI</span></div>
+   <div class="termout" id="cyberOutput" aria-live="polite">[BOOT] MR. PERFECT YADAV CYBER HUD initialized.
+[INFO] Browser-only command simulator ready.
+[SAFE] No external systems are scanned or accessed.
+Type "help" to view available commands.</div>
+   <form class="termline" id="cyberForm"><span>MPY &gt;</span><input id="cyberInput" autocomplete="off" spellcheck="false" aria-label="Cyber HUD command" placeholder="help / status / time / scan / clear"><button class="btn" type="submit">RUN</button></form>
+  </div>
+  <div class="cybermetrics"><div class="cybermetric"><b id="cyberNet">ONLINE</b><small>BROWSER NETWORK</small></div><div class="cybermetric"><b id="cyberLang">--</b><small>LOCALE</small></div><div class="cybermetric"><b id="cyberMemory">LOCAL</b><small>DATA MODE</small></div></div>
+  <div class="termhint">यह साइबर-थीम वाला सुरक्षित UI डेमो है — असली सिस्टम/नेटवर्क हैकिंग नहीं करता।</div>
+ </div>
+</section>
 <section class="panel chatpanel">
 <div class="panelhead"><h2>◉ JARVIS AI ASSISTANT</h2><span class="tag">LIVE AI CHAT</span></div>
 <div class="messages" id="messages" aria-live="polite"><div class="msg bot">राधे राधे Sir! मैं आपका AI Assistant हूँ। Backend URL सेट करने के बाद आप हिंदी या English में सवाल पूछ सकते हैं।</div></div>
@@ -197,7 +233,25 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
  $('sharePage').onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);toast('लिंक कॉपी हो गया।');}}catch(e){if(e.name!=='AbortError')toast('Share उपलब्ध नहीं।');}};
  if(localStorage.getItem('mpy_dashboard_theme')==='light')document.body.classList.add('light-mode');showFocus();
 
- addEventListener('online',updateDevice);addEventListener('offline',updateDevice);updateClock();setInterval(updateClock,1000);updateDevice();renderNotes();
+
+ // Safe local-only cyber terminal: no shell, network scan, or remote target access.
+ const cyberOut=$('cyberOutput'),cyberInput=$('cyberInput');
+ const logCyber=line=>{cyberOut.textContent+='\n'+line;cyberOut.scrollTop=cyberOut.scrollHeight;};
+ $('cyberLang').textContent=navigator.language||'EN';
+ $('cyberNet').textContent=navigator.onLine?'ONLINE':'OFFLINE';
+ $('cyberMemory').textContent='LOCAL';
+ $('cyberForm').addEventListener('submit',e=>{
+  e.preventDefault();const raw=cyberInput.value.trim();if(!raw)return;
+  const cmd=raw.toLowerCase();logCyber('MPY > '+raw);cyberInput.value='';
+  if(cmd==='help'){logCyber('COMMANDS: help | status | time | scan | whoami | clear');logCyber('scan = browser capability check only.');}
+  else if(cmd==='status'){logCyber('SYSTEM: dashboard operational');logCyber('NETWORK: '+(navigator.onLine?'browser reports online':'browser reports offline'));logCyber('SCREEN: '+screen.width+'x'+screen.height);logCyber('LANGUAGE: '+(navigator.language||'unknown'));}
+  else if(cmd==='time'){logCyber('LOCAL TIME: '+new Date().toLocaleString());}
+  else if(cmd==='whoami'){logCyber('PROFILE: MR. PERFECT YADAV');logCyber('MODE: LOCAL BROWSER SESSION');}
+  else if(cmd==='scan'){logCyber('[CHECK] Checking browser-only capabilities…');logCyber('[OK] JavaScript: enabled');logCyber('[OK] Local storage: '+(typeof localStorage!=='undefined'?'available':'unavailable'));logCyber('[OK] Secure context: '+(isSecureContext?'yes':'no'));logCyber('[SAFE] No ports, devices, websites, or networks were scanned.');}
+  else if(cmd==='clear'){cyberOut.textContent='[CLEAR] Terminal view cleared. Type help for commands.';}
+  else{logCyber('[DENIED] Unknown demo command. Type "help".');}
+ });
+\n addEventListener('online',()=>{$('cyberNet').textContent='ONLINE';updateDevice();});addEventListener('offline',()=>{$('cyberNet').textContent='OFFLINE';updateDevice();});addEventListener('offline',updateDevice);updateClock();setInterval(updateClock,1000);updateDevice();renderNotes();
  if(history.length){history.forEach(m=>addMessage(m.content,m.role==='user'?'user':'bot'));}
 })();
 </script>
