@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="MR. PERFECT YADAV Master AI Dashboard — personal AI assistant, task planner and smart hub.">
-<title>MASTER AI DASHBOARD | MR. PERFECT YADAV</title>
+<title>MASTER SMART DASHBOARD | MR. PERFECT YADAV</title>
 <style>
 :root{color-scheme:dark;--bg:#080909;--panel:rgba(20,20,18,.88);--line:rgba(255,166,74,.23);--red:#ff4a2b;--orange:#ff963e;--gold:#ffd47b;--muted:#aaa49b;--green:#70e2a1}
 *{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#f7f2e9;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -15%,#43200f 0,transparent 40%),radial-gradient(ellipse at 100% 65%,#29150d 0,transparent 34%),linear-gradient(145deg,#080909,#11100e 55%,#090909);overflow-x:hidden}
@@ -29,16 +29,26 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
 @media(max-width:820px){.chatpanel,.planpanel,.quickpanel,.notepanel{grid-column:span 12}.hero{align-items:flex-start;flex-direction:column}.clockbox{text-align:left}.statusgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.shell{width:min(100% - 22px,1200px)}.topinner{min-height:62px}.topright{gap:8px;font-size:10px}.brand{font-size:11px;letter-spacing:1px}.hero{padding-top:30px}.clockbox{width:100%;display:flex;align-items:center;justify-content:space-between}.clock{font-size:22px}.panel{padding:14px;border-radius:16px}.messages{height:280px}.launchgrid{grid-template-columns:repeat(2,1fr)}.composer{align-items:stretch}.composer .btn{padding:10px}.settingsbody{grid-template-columns:1fr}.settingsbody p{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.chatpanel,.planpanel,.settings{display:none!important}
+.focuspanel{grid-column:span 7;text-align:center}
+.focus-time{font-size:clamp(48px,9vw,76px);font-weight:900;letter-spacing:3px;color:var(--gold);font-variant-numeric:tabular-nums;padding:18px 0 4px}
+.quicktools{grid-column:span 5}
+.light-mode{color-scheme:light;background:linear-gradient(145deg,#fffaf2,#f0e5d5)!important;color:#261b12}
+.light-mode .topbar{background:rgba(255,250,242,.92)}
+.light-mode .panel,.light-mode .stat,.light-mode .launch,.light-mode .note{background:rgba(255,255,255,.82);color:#261b12}
+.light-mode .field{background:#fff;color:#261b12}
+@media(max-width:820px){.focuspanel,.quicktools{grid-column:span 12}}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="shell topinner"><a class="brand" href="./index.html">MR. PERFECT <span>YADAV</span> / MASTER SYSTEM</a><div class="topright"><span id="net" class="live">● ONLINE</span><a class="back" href="./index.html">← मुख्य वेबसाइट</a></div></div></header>
 <main class="shell">
-<section class="hero"><div><div class="eyebrow">PERSONAL COMMAND CENTER / VERSION 1.0</div><h1>MASTER <span>AI DASHBOARD</span></h1><p>आपका एक ही स्थान — AI Assistant, Smart Task Planner, Personal Notes और सभी डिजिटल टूल्स।</p></div><div class="clockbox"><div><div class="eyebrow">LOCAL SYSTEM TIME</div><div class="clock" id="clock">--:--:--</div></div><div class="date" id="date">लोड हो रहा है…</div></div></section>
+<section class="hero"><div><div class="eyebrow">PERSONAL COMMAND CENTER / VERSION 1.0</div><h1>MASTER <span>SMART DASHBOARD</span></h1><p>आपका Personal Command Center — Focus Timer, Personal Notes और सभी डिजिटल टूल्स।</p></div><div class="clockbox"><div><div class="eyebrow">LOCAL SYSTEM TIME</div><div class="clock" id="clock">--:--:--</div></div><div class="date" id="date">लोड हो रहा है…</div></div></section>
 <section class="grid">
 <div class="statusgrid">
 <div class="stat"><div class="statlabel">SYSTEM STATUS</div><div class="statvalue" id="sys">READY</div><div class="statnote">Dashboard running in browser</div></div>
-<div class="stat"><div class="statlabel">AI CONNECTION</div><div class="statvalue" id="ai">NOT SET</div><div class="statnote" id="aiNote">Backend URL सेट करें</div></div>
+<div class="stat"><div class="statlabel">FOCUS SESSION</div><div class="statvalue" id="focusStatus">READY</div><div class="statnote">Pomodoro productivity timer</div></div>
 <div class="stat"><div class="statlabel">DEVICE</div><div class="statvalue" id="device">Browser</div><div class="statnote" id="screen">Screen information</div></div>
 <div class="stat"><div class="statlabel">SAVED NOTES</div><div class="statvalue" id="noteCount">0</div><div class="statnote">इस ब्राउज़र में निजी नोट्स</div></div>
 </div>
@@ -55,6 +65,23 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
 <div style="display:flex;gap:8px;margin-top:9px"><button class="btn" id="makePlan">योजना बनाएँ</button><button class="btn secondary" id="clearPlan">Clear</button></div>
 <div id="planResult" class="planresult"><div class="planbox"><strong>READY</strong><p>आपकी योजना यहाँ दिखाई देगी।</p></div></div>
 </section>
+
+<section class="panel focuspanel">
+<div class="panelhead"><h2>◷ FOCUS TIMER</h2><span class="tag">POMODORO</span></div>
+<p class="hint">25 मिनट ध्यान से काम करें, फिर 5 मिनट का ब्रेक लें।</p>
+<div class="focus-time" id="focusClock">25:00</div><div class="hint" id="focusLabel">FOCUS SESSION</div>
+<div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px">
+<button class="btn" id="focusStart">START</button><button class="btn secondary" id="focusReset">RESET</button><button class="btn secondary" id="focusBreak">5 MIN BREAK</button>
+</div>
+</section>
+<section class="panel quicktools">
+<div class="panelhead"><h2>⌁ QUICK TOOLS</h2><span class="tag">UTILITY</span></div>
+<div class="launchgrid" style="grid-template-columns:repeat(2,1fr)">
+<button class="launch" id="themeToggle" type="button"><b>◐ THEME</b><small>Light / Dark mode</small></button>
+<button class="launch" id="copyDate" type="button"><b>▣ COPY DATE</b><small>आज की तारीख कॉपी करें</small></button>
+<button class="launch" id="copyTime" type="button"><b>◷ COPY TIME</b><small>वर्तमान समय कॉपी करें</small></button>
+<button class="launch" id="sharePage" type="button"><b>↗ SHARE PAGE</b><small>Dashboard शेयर करें</small></button>
+</div></section>
 <section class="panel quickpanel">
 <div class="panelhead"><h2>▦ QUICK LAUNCH</h2><span class="tag">SMART HUB</span></div>
 <div class="launchgrid">
@@ -102,6 +129,19 @@ a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{c
  $('makePlan').onclick=makePlan;$('clearPlan').onclick=()=>{$('command').value='';$('planResult').textContent='योजना साफ़ कर दी गई।';};
  $('saveNote').onclick=()=>{const title=$('noteTitle').value.trim()||'बिना शीर्षक',body=$('noteBody').value.trim();if(!body)return toast('नोट खाली है।');const items=getNotes();items.unshift({title,body,createdAt:new Date().toISOString()});localStorage.setItem(NOTES_KEY,JSON.stringify(items.slice(0,50)));$('noteTitle').value='';$('noteBody').value='';renderNotes();toast('नोट सेव हो गया।');};
  $('apiBase').value=apiBase();$('saveApi').onclick=()=>{const value=cleanBase($('apiBase').value);if(value&&!/^https:\/\//i.test(value))return toast('सुरक्षा के लिए HTTPS URL इस्तेमाल करें।');if(value)localStorage.setItem(API_KEY,value);else localStorage.removeItem(API_KEY);testApi().then(()=>toast('Backend settings अपडेट हो गईं।'));};
+
+ let focusSeconds=1500,focusInterval=null;
+ const showFocus=()=>{const m=String(Math.floor(focusSeconds/60)).padStart(2,'0'),s=String(focusSeconds%60).padStart(2,'0');$('focusClock').textContent=m+':'+s;};
+ const stopFocus=()=>{if(focusInterval){clearInterval(focusInterval);focusInterval=null;}};
+ const setFocus=(seconds,label)=>{stopFocus();focusSeconds=seconds;$('focusLabel').textContent=label;$('focusStart').textContent='START';$('focusStatus').textContent='READY';showFocus();};
+ $('focusStart').onclick=()=>{if(focusInterval){stopFocus();$('focusStart').textContent='RESUME';$('focusStatus').textContent='PAUSED';return;}$('focusStart').textContent='PAUSE';$('focusStatus').textContent='RUNNING';focusInterval=setInterval(()=>{focusSeconds=Math.max(0,focusSeconds-1);showFocus();if(!focusSeconds){stopFocus();$('focusStart').textContent='START';$('focusStatus').textContent='COMPLETE';toast('Focus session पूरा हुआ!');}},1000);};
+ $('focusReset').onclick=()=>setFocus(1500,'FOCUS SESSION');$('focusBreak').onclick=()=>setFocus(300,'SHORT BREAK');
+ $('themeToggle').onclick=()=>{document.body.classList.toggle('light-mode');localStorage.setItem('mpy_dashboard_theme',document.body.classList.contains('light-mode')?'light':'dark');};
+ $('copyDate').onclick=async()=>{try{await navigator.clipboard.writeText(new Date().toLocaleDateString('hi-IN'));toast('तारीख कॉपी हो गई।');}catch{toast('Clipboard अनुमति उपलब्ध नहीं।');}};
+ $('copyTime').onclick=async()=>{try{await navigator.clipboard.writeText(new Date().toLocaleTimeString('en-IN'));toast('समय कॉपी हो गया।');}catch{toast('Clipboard अनुमति उपलब्ध नहीं।');}};
+ $('sharePage').onclick=async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);toast('लिंक कॉपी हो गया।');}}catch(e){if(e.name!=='AbortError')toast('Share उपलब्ध नहीं।');}};
+ if(localStorage.getItem('mpy_dashboard_theme')==='light')document.body.classList.add('light-mode');showFocus();
+
  addEventListener('online',updateDevice);addEventListener('offline',updateDevice);updateClock();setInterval(updateClock,1000);updateDevice();renderNotes();testApi();
  if(history.length){history.forEach(m=>addMessage(m.content,m.role==='user'?'user':'bot'));}
 })();
