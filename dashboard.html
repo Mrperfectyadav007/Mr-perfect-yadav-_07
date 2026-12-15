@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="MR. PERFECT YADAV Master AI Dashboard — personal AI assistant, task planner and smart hub.">
+<title>MASTER AI DASHBOARD | MR. PERFECT YADAV</title>
+<style>
+:root{color-scheme:dark;--bg:#080909;--panel:rgba(20,20,18,.88);--line:rgba(255,166,74,.23);--red:#ff4a2b;--orange:#ff963e;--gold:#ffd47b;--muted:#aaa49b;--green:#70e2a1}
+*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#f7f2e9;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -15%,#43200f 0,transparent 40%),radial-gradient(ellipse at 100% 65%,#29150d 0,transparent 34%),linear-gradient(145deg,#080909,#11100e 55%,#090909);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(rgba(255,139,55,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,139,55,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(#000,transparent 90%);animation:grid 24s linear infinite}
+body:after{content:"";position:fixed;pointer-events:none;z-index:0;left:0;right:0;top:-25%;height:20%;background:linear-gradient(transparent,rgba(255,89,40,.06),transparent);animation:scan 11s linear infinite}
+@keyframes grid{to{background-position:42px 42px}}@keyframes scan{to{transform:translateY(650%)}}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.shell{width:min(1200px,calc(100% - 36px));margin:auto;position:relative;z-index:1}
+.topbar{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:rgba(8,9,9,.88);backdrop-filter:blur(18px)}
+.topinner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:13px;font-weight:900;letter-spacing:2px}.brand span{color:var(--gold)}.topright{display:flex;align-items:center;gap:15px;color:var(--muted);font-size:12px}.live{color:var(--green)}.back{border:1px solid var(--line);border-radius:30px;padding:8px 13px}
+.hero{padding:45px 0 26px;display:flex;align-items:flex-end;justify-content:space-between;gap:25px}.eyebrow{font-size:10px;letter-spacing:2.4px;color:var(--orange);font-weight:800}.hero h1{font-size:clamp(32px,5vw,58px);line-height:1.02;letter-spacing:-1.8px;margin:10px 0}.hero h1 span{color:var(--gold);text-shadow:0 0 26px #ff9c3c44}.hero p{max-width:600px;color:var(--muted);margin:0}.clockbox{text-align:right;border:1px solid var(--line);border-radius:18px;padding:13px 18px;background:linear-gradient(140deg,#ffffff0c,#ffffff03);min-width:190px}.clock{font-size:27px;font-weight:800;letter-spacing:2px;color:var(--gold);font-variant-numeric:tabular-nums}.date{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding-bottom:40px}.panel{background:linear-gradient(145deg,rgba(27,25,21,.94),rgba(12,13,12,.94));border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 18px 50px #0006,inset 0 1px #ffffff09;backdrop-filter:blur(14px);min-width:0}.panel h2,.panel h3{margin:0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panelhead h2{font-size:15px;letter-spacing:.5px}.tag{font-size:9px;letter-spacing:1.4px;color:var(--orange);border:1px solid var(--line);border-radius:30px;padding:5px 9px}
+.statusgrid{grid-column:span 12;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{border:1px solid var(--line);border-radius:15px;padding:13px 15px;background:linear-gradient(120deg,#ffffff09,#ffffff02)}.statlabel{font-size:10px;color:var(--muted);letter-spacing:1.4px}.statvalue{font-size:18px;font-weight:800;margin-top:4px;color:#f7dfb2}.statnote{font-size:10px;color:#8e897f;margin-top:2px}
+.chatpanel{grid-column:span 7}.planpanel{grid-column:span 5}.quickpanel{grid-column:span 7}.notepanel{grid-column:span 5}
+.messages{height:320px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 3px 14px;scrollbar-color:#765033 transparent}.msg{max-width:90%;padding:11px 13px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:13px}.bot{align-self:flex-start;background:#2a2119;border:1px solid #8e572e66}.user{align-self:flex-end;background:linear-gradient(130deg,#85401f,#57301f);border:1px solid #ffb35c55}.composer{display:flex;gap:8px;align-items:flex-end}.composer textarea,.field{width:100%;border:1px solid #65472f;border-radius:12px;background:#0b0c0b;color:#fff;padding:11px 12px;resize:vertical;outline:none}.composer textarea{min-height:48px;max-height:130px}.btn{border:1px solid #ffb76c;border-radius:12px;padding:11px 15px;background:linear-gradient(130deg,#ffc66e,#f77937 58%,#9d2c20);color:#210f08;font-weight:850;box-shadow:0 4px 0 #702419,0 8px 20px #ff783522;white-space:nowrap}.btn.secondary{background:#211b15;color:#f4d8aa;border-color:var(--line);box-shadow:none}.btn:disabled{opacity:.5;cursor:not-allowed}.hint{font-size:10px;color:#938b80;margin-top:9px}
+.formrow{display:flex;gap:8px}.formrow>*{flex:1;min-width:0}.planresult{margin-top:13px;display:grid;gap:10px}.planbox{border:1px solid var(--line);border-radius:13px;padding:12px;background:#ffffff05}.planbox strong{display:block;color:var(--gold);font-size:11px;letter-spacing:1px;margin-bottom:6px}.planbox ol{margin:0;padding-left:19px;color:#d9d0c5;font-size:12px}.planbox li{padding:3px 0}.planbox p{margin:0;font-size:12px;color:#d9d0c5}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);border-radius:30px;padding:7px 11px;background:#ffffff07;color:#e8d8c0;font-size:11px;cursor:pointer}.chip:hover{border-color:var(--gold);color:var(--gold)}
+.launchgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.launch{border:1px solid var(--line);border-radius:14px;padding:14px 12px;background:linear-gradient(145deg,#ffffff0b,#ffffff02);display:flex;flex-direction:column;gap:5px;transition:.2s}.launch:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 24px #0005}.launch b{font-size:13px}.launch small{font-size:10px;color:var(--muted)}
+.notearea{min-height:92px}.notes{display:grid;gap:8px;margin-top:12px}.note{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#ffffff05}.note strong{font-size:12px;color:var(--gold)}.note p{font-size:11px;color:#c4bdb3;margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.note button{float:right;background:none;color:#f3a36d;border:0;font-size:11px}
+.settings{grid-column:span 12}.settings summary{cursor:pointer;color:var(--gold);font-weight:750}.settingsbody{padding-top:13px;display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}.settingsbody label{font-size:11px;color:var(--muted);display:block;margin-bottom:5px}.settingsbody p{grid-column:1/-1;color:#9f968b;font-size:10px;margin:0}.footer{text-align:center;color:#776e63;font-size:10px;letter-spacing:1px;padding:0 0 28px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#211a13;border:1px solid var(--line);padding:10px 15px;border-radius:12px;color:var(--gold);z-index:30;transition:.25s;font-size:12px}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){.chatpanel,.planpanel,.quickpanel,.notepanel{grid-column:span 12}.hero{align-items:flex-start;flex-direction:column}.clockbox{text-align:left}.statusgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.shell{width:min(100% - 22px,1200px)}.topinner{min-height:62px}.topright{gap:8px;font-size:10px}.brand{font-size:11px;letter-spacing:1px}.hero{padding-top:30px}.clockbox{width:100%;display:flex;align-items:center;justify-content:space-between}.clock{font-size:22px}.panel{padding:14px;border-radius:16px}.messages{height:280px}.launchgrid{grid-template-columns:repeat(2,1fr)}.composer{align-items:stretch}.composer .btn{padding:10px}.settingsbody{grid-template-columns:1fr}.settingsbody p{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell topinner"><a class="brand" href="./index.html">MR. PERFECT <span>YADAV</span> / MASTER SYSTEM</a><div class="topright"><span id="net" class="live">● ONLINE</span><a class="back" href="./index.html">← मुख्य वेबसाइट</a></div></div></header>
+<main class="shell">
+<section class="hero"><div><div class="eyebrow">PERSONAL COMMAND CENTER / VERSION 1.0</div><h1>MASTER <span>AI DASHBOARD</span></h1><p>आपका एक ही स्थान — AI Assistant, Smart Task Planner, Personal Notes और सभी डिजिटल टूल्स।</p></div><div class="clockbox"><div><div class="eyebrow">LOCAL SYSTEM TIME</div><div class="clock" id="clock">--:--:--</div></div><div class="date" id="date">लोड हो रहा है…</div></div></section>
+<section class="grid">
+<div class="statusgrid">
+<div class="stat"><div class="statlabel">SYSTEM STATUS</div><div class="statvalue" id="sys">READY</div><div class="statnote">Dashboard running in browser</div></div>
+<div class="stat"><div class="statlabel">AI CONNECTION</div><div class="statvalue" id="ai">NOT SET</div><div class="statnote" id="aiNote">Backend URL सेट करें</div></div>
+<div class="stat"><div class="statlabel">DEVICE</div><div class="statvalue" id="device">Browser</div><div class="statnote" id="screen">Screen information</div></div>
+<div class="stat"><div class="statlabel">SAVED NOTES</div><div class="statvalue" id="noteCount">0</div><div class="statnote">इस ब्राउज़र में निजी नोट्स</div></div>
+</div>
+<section class="panel chatpanel">
+<div class="panelhead"><h2>◉ JARVIS AI ASSISTANT</h2><span class="tag">LIVE AI CHAT</span></div>
+<div class="messages" id="messages" aria-live="polite"><div class="msg bot">राधे राधे Sir! मैं आपका AI Assistant हूँ। Backend URL सेट करने के बाद आप हिंदी या English में सवाल पूछ सकते हैं।</div></div>
+<div class="composer"><textarea id="prompt" rows="1" placeholder="अपना सवाल लिखें… (Enter भेजें, Shift+Enter नई लाइन)"></textarea><button class="btn" id="send">SEND ↗</button></div>
+<div class="hint">आपके सवाल और सीमित चैट हिस्ट्री configured AI server को भेजी जाएगी। API key इस वेबसाइट में नहीं रखी जाती।</div>
+</section>
+<section class="panel planpanel">
+<div class="panelhead"><h2>⌘ SMART TASK PLANNER</h2><span class="tag">PLAN ONLY</span></div>
+<p class="hint" style="margin:0 0 12px">किसी काम का आदेश लिखें। AI सुरक्षित चरणों में योजना बनाएगा; यह अपने आप कोई Action execute नहीं करेगा।</p>
+<textarea class="field" id="command" rows="4" placeholder="उदाहरण: मेरी वेबसाइट के लिए एक नया परिचय लिखो…"></textarea>
+<div style="display:flex;gap:8px;margin-top:9px"><button class="btn" id="makePlan">योजना बनाएँ</button><button class="btn secondary" id="clearPlan">Clear</button></div>
+<div id="planResult" class="planresult"><div class="planbox"><strong>READY</strong><p>आपकी योजना यहाँ दिखाई देगी।</p></div></div>
+</section>
+<section class="panel quickpanel">
+<div class="panelhead"><h2>▦ QUICK LAUNCH</h2><span class="tag">SMART HUB</span></div>
+<div class="launchgrid">
+<a class="launch" href="./jarvis.html"><b>◉ JARVIS AI</b><small>AI chat और personal tools</small></a>
+<a class="launch" href="./music.html"><b>♫ MUSIC PLAYER</b><small>अपना music player खोलें</small></a>
+<a class="launch" href="./trending.html"><b>↗ TRENDING</b><small>Trending songs</small></a>
+<a class="launch" href="https://t.me/Mr_perfect_yadav_07robot" target="_blank" rel="noopener noreferrer"><b>✦ MUSIC BOT</b><small>Telegram bot खोलें</small></a>
+<a class="launch" href="https://instagram.com/mr_perfect_yadav_07" target="_blank" rel="noopener noreferrer"><b>◎ INSTAGRAM</b><small>Official social profile</small></a>
+<a class="launch" href="https://t.me/MR_PERFECT_YADAV" target="_blank" rel="noopener noreferrer"><b>➤ TELEGRAM</b><small>Direct connect</small></a>
+</div>
+</section>
+<section class="panel notepanel">
+<div class="panelhead"><h2>▤ PERSONAL NOTES</h2><span class="tag">LOCAL STORAGE</span></div>
+<input class="field" id="noteTitle" maxlength="80" placeholder="नोट का शीर्षक" style="margin-bottom:8px">
+<textarea class="field notearea" id="noteBody" maxlength="3000" placeholder="अपना नोट या याद रखने वाली बात लिखें…"></textarea>
+<button class="btn" id="saveNote" style="margin-top:9px">नोट सेव करें</button>
+<div class="notes" id="notes"></div>
+<div class="hint">नोट्स केवल इसी browser के local storage में रहेंगे। Public/shared device पर संवेदनशील जानकारी न रखें।</div>
+</section>
+<details class="panel settings"><summary>⚙ AI BACKEND SETTINGS / कनेक्शन सेट करें</summary><div class="settingsbody"><div><label for="apiBase">आपके deployed AI server का HTTPS Base URL</label><input class="field" id="apiBase" type="url" placeholder="https://your-ai-server.example.com"></div><button class="btn" id="saveApi">Save & Test</button><p>यह URL आपके FastAPI backend का root URL होना चाहिए — अंत में /chat न जोड़ें। Server में GEMINI_API_KEY को hosting secrets में सेट करें। वेबसाइट में API key कभी न डालें।</p><p id="apiHelp">Backend उपलब्ध न होने पर Chat और Planner offline रहेंगे। आपका मौजूदा server /chat और /agent/plan endpoints देता है।</p></div></details>
+</section>
+<div class="footer">MR. PERFECT YADAV · MASTER AI DASHBOARD · BUILT WITH PRIVACY & SAFETY IN MIND</div>
+</main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const API_KEY='mpy_master_api_base',NOTES_KEY='mpy_master_notes',HISTORY_KEY='mpy_master_chat';
+ let history=[];
+ try{history=JSON.parse(sessionStorage.getItem(HISTORY_KEY)||'[]').slice(-12)}catch{}
+ const toast=msg=>{const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400)};
+ const apiBase=()=>localStorage.getItem(API_KEY)||'';
+ const cleanBase=value=>String(value||'').trim().replace(/\/+$/,'');
+ const safeText=value=>String(value??'');
+ function updateClock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('en-IN',{hour12:false});$('date').textContent=d.toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+ function updateDevice(){$('device').textContent=/Android/i.test(navigator.userAgent)?'Android':/iPhone|iPad/i.test(navigator.userAgent)?'iOS':/Windows/i.test(navigator.userAgent)?'Windows':/Mac/i.test(navigator.userAgent)?'Mac':'Browser';$('screen').textContent=screen.width+' × '+screen.height+' · '+(navigator.language||'');$('net').textContent=navigator.onLine?'● ONLINE':'● OFFLINE';$('net').style.color=navigator.onLine?'var(--green)':'#ff8b72';}
+ function getNotes(){try{return JSON.parse(localStorage.getItem(NOTES_KEY)||'[]')}catch{return []}}
+ function renderNotes(){const items=getNotes();$('noteCount').textContent=items.length;$('notes').innerHTML='';if(!items.length){const p=document.createElement('p');p.className='hint';p.textContent='अभी कोई नोट सेव नहीं है।';$('notes').append(p);return;}items.slice(0,12).forEach((n,i)=>{const box=document.createElement('article');box.className='note';const del=document.createElement('button');del.textContent='हटाएँ';del.setAttribute('aria-label','नोट हटाएँ');del.onclick=()=>{const a=getNotes();a.splice(i,1);localStorage.setItem(NOTES_KEY,JSON.stringify(a));renderNotes()};const title=document.createElement('strong');title.textContent=n.title;const body=document.createElement('p');body.textContent=n.body;box.append(del,title,body);$('notes').append(box);});}
+ function addMessage(text,role){const node=document.createElement('div');node.className='msg '+role;node.textContent=text;$('messages').append(node);$('messages').scrollTop=$('messages').scrollHeight;return node;}
+ async function request(path,payload){const base=apiBase();if(!base)throw new Error('पहले AI Backend URL सेट करें।');const response=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout?AbortSignal.timeout(50000):undefined});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.detail||('Server error '+response.status));return data;}
+ async function testApi(){const base=apiBase();if(!base){$('ai').textContent='NOT SET';$('aiNote').textContent='Backend URL सेट करें';return;}try{const res=await fetch(base+'/health',{signal:AbortSignal.timeout?AbortSignal.timeout(10000):undefined});if(!res.ok)throw new Error('HTTP '+res.status);$('ai').textContent='CONNECTED';$('aiNote').textContent='AI server healthy';}catch(e){$('ai').textContent='OFFLINE';$('aiNote').textContent='URL या server जाँचें';}}
+ async function sendChat(){const q=$('prompt').value.trim();if(!q)return;if(!apiBase()){toast('पहले AI Backend URL सेट करें');document.querySelector('.settings').open=true;return;}$('prompt').value='';addMessage(q,'user');const wait=addMessage('JARVIS जवाब तैयार कर रहा है…','bot');$('send').disabled=true;try{const data=await request('/chat',{message:q,history:history});const answer=safeText(data.reply||'AI से जवाब नहीं मिला।');wait.textContent=answer;history.push({role:'user',content:q},{role:'assistant',content:answer});history=history.slice(-12);sessionStorage.setItem(HISTORY_KEY,JSON.stringify(history));}catch(e){wait.textContent='कनेक्शन समस्या: '+e.message;}finally{$('send').disabled=false;$('prompt').focus();}}
+ function renderPlan(data){const root=$('planResult');root.innerHTML='';const add=(title,content)=>{const box=document.createElement('div');box.className='planbox';const h=document.createElement('strong');h.textContent=title;box.append(h);if(Array.isArray(content)){const ol=document.createElement('ol');content.forEach(x=>{const li=document.createElement('li');li.textContent=safeText(x);ol.append(li)});box.append(ol);}else{const p=document.createElement('p');p.textContent=safeText(content);box.append(p);}root.append(box);};add('समझा गया',data.understood||data.reply||'');if(data.steps?.length)add('योजना के चरण',data.steps);if(data.tools?.length)add('प्रस्तावित टूल',data.tools.join(' · '));if(data.limitations?.length)add('सीमाएँ',data.limitations);add('अनुमति स्थिति',data.needs_confirmation?'कुछ कदमों से पहले आपकी स्पष्ट अनुमति आवश्यक होगी।':'यह केवल योजना है; कोई काम execute नहीं हुआ।');}
+ async function makePlan(){const command=$('command').value.trim();if(!command)return toast('पहले अपना काम लिखें।');if(!apiBase()){toast('पहले AI Backend URL सेट करें');document.querySelector('.settings').open=true;return;}$('makePlan').disabled=true;$('planResult').textContent='योजना बन रही है…';try{const data=await request('/agent/plan',{command});renderPlan(data);}catch(e){$('planResult').textContent='Planner कनेक्शन समस्या: '+e.message;}finally{$('makePlan').disabled=false;}}
+ $('send').onclick=sendChat;$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}});
+ $('makePlan').onclick=makePlan;$('clearPlan').onclick=()=>{$('command').value='';$('planResult').textContent='योजना साफ़ कर दी गई।';};
+ $('saveNote').onclick=()=>{const title=$('noteTitle').value.trim()||'बिना शीर्षक',body=$('noteBody').value.trim();if(!body)return toast('नोट खाली है।');const items=getNotes();items.unshift({title,body,createdAt:new Date().toISOString()});localStorage.setItem(NOTES_KEY,JSON.stringify(items.slice(0,50)));$('noteTitle').value='';$('noteBody').value='';renderNotes();toast('नोट सेव हो गया।');};
+ $('apiBase').value=apiBase();$('saveApi').onclick=()=>{const value=cleanBase($('apiBase').value);if(value&&!/^https:\/\//i.test(value))return toast('सुरक्षा के लिए HTTPS URL इस्तेमाल करें।');if(value)localStorage.setItem(API_KEY,value);else localStorage.removeItem(API_KEY);testApi().then(()=>toast('Backend settings अपडेट हो गईं।'));};
+ addEventListener('online',updateDevice);addEventListener('offline',updateDevice);updateClock();setInterval(updateClock,1000);updateDevice();renderNotes();testApi();
+ if(history.length){history.forEach(m=>addMessage(m.content,m.role==='user'?'user':'bot'));}
+})();
+</script>
+</body></html>
