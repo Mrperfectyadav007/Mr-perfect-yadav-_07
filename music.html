@@ -182,12 +182,12 @@ header{max-width:760px;margin:auto}main{padding-bottom:20px}.tabs{position:stick
 </section>
 
 <section id="video" class="hidden video-studio">
-<h2>🎬 Video Studio</h2><p class="sub">Apne device ki video ya direct MP4/WebM link play karein. YouTube link ko embedded player mein kholen.</p>
+<h2>🎬 Video Studio</h2><p class="sub">YouTube par gaana khojein, video ka link paste karein aur isi website ke andar embedded player mein chalayein. Device videos aur direct MP4/WebM bhi supported hain.</p>
 <div class="video-stage"><video id="mpyVideo" controls playsinline preload="metadata" controlslist="nodownload"><track id="mpyCaptionTrack" kind="captions" srclang="hi" label="Hindi captions" default></video></div>
-<div class="video-tools"><input id="videoUrl" type="url" placeholder="Direct MP4 / WebM video URL"><input id="videoTitle" type="text" placeholder="Video ka naam (optional)"></div>
-<div class="video-actions"><button id="loadVideoUrl" type="button">▶ Play URL</button><label for="videoFiles">＋ Choose videos</label><input id="videoFiles" type="file" accept="video/*" multiple hidden><button id="videoPip" type="button">▣ Picture-in-Picture</button><button id="videoFull" type="button">⛶ Fullscreen</button><button id="videoMute" type="button">Mute</button></div>
+<div class="video-tools"><input id="videoUrl" type="url" placeholder="YouTube video link paste karein"><input id="videoTitle" type="text" placeholder="Song ya video ka naam"></div>
+<div class="video-actions"><button id="loadVideoUrl" type="button">▶ Play Here</button><label for="videoFiles">＋ Choose videos</label><input id="videoFiles" type="file" accept="video/*" multiple hidden><button id="videoPip" type="button">▣ Picture-in-Picture</button><button id="videoFull" type="button">⛶ Fullscreen</button><button id="videoMute" type="button">Mute</button></div>
 <div class="video-tools"><select id="videoSpeed" aria-label="Video speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1× Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><input id="captionFile" type="file" accept=".vtt,text/vtt" aria-label="Choose subtitles VTT"></div>
-<div class="video-actions"><button id="youtubeOpen" type="button">YouTube Search</button><button id="videoClear" type="button">Clear video</button></div>
+<div class="video-actions"><button id="youtubeOpen" type="button">⌕ YouTube par gaana khojein</button><button id="videoClear" type="button">Clear video</button></div>
 <div id="videoPlaylist" class="video-playlist"><p class="note">Selected videos yahan dikhenge.</p></div><p id="videoStatus" class="note" aria-live="polite">READY · VIDEO STUDIO</p>
 </section>\n<section class="panel" id="youtube-download">
 <h2>YouTube Download</h2>
@@ -307,7 +307,8 @@ $('videoMute').onclick=()=>{v.muted=!v.muted;$('videoMute').textContent=v.muted?
 $('videoPip').onclick=async()=>{try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else if(document.pictureInPictureEnabled)await v.requestPictureInPicture();else status('Picture-in-Picture supported nahi hai.')}catch{status('PIP is video/browser mein available nahi hai.')}};
 $('videoFull').onclick=()=>{const stage=v.parentElement;if(document.fullscreenElement)document.exitFullscreen?.();else stage.requestFullscreen?.()};
 $('captionFile').onchange=e=>{const f=e.target.files[0];if(!f)return; if(captionUrl)URL.revokeObjectURL(captionUrl);captionUrl=URL.createObjectURL(f);$('mpyCaptionTrack').src=captionUrl;status('Subtitles loaded · '+f.name)};
-$('youtubeOpen').onclick=()=>{const q=$('videoTitle').value.trim()||$('videoUrl').value.trim();window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener')};
+$('youtubeOpen').onclick=()=>{const q=$('videoTitle').value.trim()||$('videoUrl').value.trim();if(!q)return status('Pehle song ya video ka naam likhein.');window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener');status('YouTube results khul gaye. Video ka URL copy karke upar paste karein, phir Play Here dabayein.')};
+const trendingYoutube=new URLSearchParams(location.search).get('youtube');if(trendingYoutube){setTab('video');$('videoTitle').value=trendingYoutube;status('READY · YouTube par song khojein, phir video URL yahan paste karein.');}
 $('videoClear').onclick=()=>{v.pause();v.removeAttribute('src');v.load();$('videoStageFrame')?.remove();v.hidden=false;list=[];idx=-1;render();status('Video cleared.')};
 v.addEventListener('ended',()=>{if(idx>=0&&idx+1<list.length)play(list[idx+1]);else status('VIDEO ENDED')});
 v.addEventListener('error',()=>status('Video load nahi hua. Direct MP4/WebM link ya supported file try karein.'));
