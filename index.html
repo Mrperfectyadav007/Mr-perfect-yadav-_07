@@ -540,6 +540,107 @@ img,video{max-width:100%;height:auto}
 
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style id="mpy-main-page-style-only">
+/* Main-page visual refinement only — no content or features added */
+:root{--mpy-amber:#ffb45c;--mpy-gold:#ffe2a8;--mpy-red:#f05a36}
+html{scroll-behavior:smooth}
+body{font-feature-settings:"kern";letter-spacing:.01em}
+.shell{width:min(1160px,calc(100% - 52px))}
+header{height:82px;border-bottom-color:#ffbd6730;background:rgba(8,9,13,.88)!important}
+.logo{font-size:15px;letter-spacing:1.8px}
+nav{gap:5px}
+nav a{font-size:12px;padding:10px 12px}
+.hero{min-height:690px;gap:clamp(32px,6vw,82px);padding:78px 0 100px}
+.hero>div:first-child{max-width:610px}
+.hero h1{font-size:clamp(54px,7.4vw,96px);line-height:.96;letter-spacing:-2.8px;margin:26px 0}
+.hero .lead{font-size:16px;line-height:1.95;max-width:570px;color:#d0c7c0!important}
+.hero .eyebrow,.section-head .eyebrow{font-size:10px;letter-spacing:2.8px}
+.hero .actions{gap:14px;margin-top:34px}
+.hero .actions .btn{min-height:50px;padding:0 22px;border-radius:14px!important}
+.hero-tags{gap:10px;margin-top:27px}
+.hero-tags span{padding:10px 14px;border-color:#ffb45a48;background:linear-gradient(120deg,#ff9b321b,#ffffff06);font-size:9px}
+.visual{min-height:470px}
+.profile-frame{gap:22px}
+.profile-photo{width:min(350px,76vw);border-width:3px;object-position:center 34%}
+.profile-name{font-size:clamp(23px,3vw,34px);letter-spacing:1.4px}
+.orbit{font-size:10px;letter-spacing:1.5px;padding:12px 15px}
+.quick-strip{margin:0 auto 78px;padding:17px;border-radius:22px;gap:10px}
+.quick-strip>div{justify-content:center;padding:12px}
+.quick-strip strong{font-size:27px}
+.quick-strip span{font-size:9px}
+section.content{padding:92px 0}
+.section-head{margin-bottom:38px}
+.section-head h2{font-size:clamp(36px,5vw,56px);letter-spacing:-1.2px}
+.section-head p{font-size:13px;line-height:1.9}
+.about-grid{gap:22px}
+.card{padding:32px;border-radius:24px}
+.quote{font-size:clamp(23px,2.4vw,30px);line-height:1.55}
+.card h3{font-size:19px}
+.card p{font-size:14px;line-height:1.95}
+#apps .social-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#apps .social{min-height:255px;padding:23px;border-radius:22px}
+#apps .social h3{font-size:18px;line-height:1.35}
+#apps .social p{font-size:12px;line-height:1.8}
+#apps .social .go{font-size:9px;letter-spacing:1px}
+#social .social-grid{gap:22px}
+#social .social{min-height:320px;padding:26px;border-radius:26px}
+#social .social h3{font-size:24px}
+#social .social-desc{line-height:1.8}
+.social-hub-bar{padding:20px 24px;border-radius:20px}
+.social-hub-bar strong{font-size:17px}
+.social-tools{gap:12px;padding:16px 18px;border-radius:18px}
+.social-tools button{padding:11px 14px}
+.music{padding:40px;border-radius:28px;gap:32px}
+.music h3{font-size:clamp(29px,3vw,38px)}
+.music p{font-size:14px;line-height:1.95}
+.music-icon{width:108px;height:108px;border-radius:30px}
+footer{padding:34px 0 46px}
+.foot{font-size:12px;letter-spacing:.25px}
+.hud-frame{inset:12px;border-color:#ff9b3240}
+.hud-readout{font-size:9px;letter-spacing:1.6px;color:#ffbd8a99}
+#mpy-top{right:25px;bottom:25px}
+@media(max-width:900px){
+ .hero{gap:28px}
+ #apps .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick-strip{margin-bottom:56px}
+}
+@media(max-width:760px){
+ .shell{width:min(100% - 32px,560px)}
+ header{height:70px}
+ nav{top:69px!important;padding:15px!important;gap:8px}
+ nav a{padding:12px 10px;font-size:11px}
+ .hero{padding:60px 0 48px;gap:10px}
+ .hero h1{font-size:clamp(49px,13vw,66px);letter-spacing:-1.8px;margin:20px 0}
+ .hero .lead{font-size:14px;line-height:1.85}
+ .hero .actions{margin-top:25px;gap:10px}
+ .hero .actions .btn{flex:1;min-width:145px;padding:0 12px;font-size:11px}
+ .visual{min-height:330px}
+ .profile-photo{width:235px}
+ .profile-name{font-size:23px}
+ .orbit{top:2%;right:0;font-size:8px}
+ .quick-strip{margin:8px auto 45px;padding:10px}
+ .quick-strip>div{justify-content:flex-start;padding:8px 12px}
+ section.content{padding:66px 0}
+ .section-head{margin-bottom:26px}
+ .section-head h2{font-size:36px}
+ .about-grid,#apps .social-grid,#social .social-grid{grid-template-columns:1fr}
+ .card{padding:25px}
+ #apps .social{min-height:205px}
+ #social .social{min-height:280px;padding:23px}
+ .social-hub-bar{padding:17px;gap:12px}
+ .social-tools{padding:13px;gap:8px}
+ .social-tools button{font-size:9px;padding:10px}
+ .music{padding:25px;gap:20px}
+ .music h3{font-size:29px}
+ .music-icon{width:76px;height:76px;font-size:31px}
+ .hud-frame{inset:7px}
+ .hud-readout{font-size:7px;left:13px;bottom:12px}
+ #mpy-top{right:14px;bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero,.visual,.card,.social,.music,.profile-photo{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
