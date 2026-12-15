@@ -641,11 +641,30 @@ footer{padding:34px 0 46px}
  .hero,.visual,.card,.social,.music,.profile-photo{animation:none!important;transition:none!important}
 }
 </style>
+<style id="mpy-ultimate-link-hub">
+#all-links{position:relative;isolation:isolate}
+#all-links:before{content:"";position:absolute;inset:35px -3vw 25px;z-index:-1;border:1px solid #ff9b3230;border-radius:32px;background:radial-gradient(ellipse at 10% 0%,#ff713817,transparent 48%),linear-gradient(145deg,#171116a8,#0b0c11cc);box-shadow:0 25px 70px #0005}
+.link-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.link-hub-card{--link-color:#ffc078;--link-glow:#ff963d30;position:relative;display:flex;align-items:center;gap:14px;min-width:0;min-height:94px;padding:17px;border:1px solid color-mix(in srgb,var(--link-color) 42%,transparent);border-radius:18px;background:radial-gradient(circle at 100% 0%,var(--link-glow),transparent 65%),linear-gradient(145deg,#211a1b,#101116 78%);box-shadow:0 12px 25px #0005,inset 0 1px #ffffff13;transition:transform .22s,border-color .22s,box-shadow .22s}
+.link-hub-card:hover{transform:translateY(-5px);border-color:var(--link-color);box-shadow:0 18px 34px #0008,0 0 24px var(--link-glow)}
+.link-hub-icon{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#fff,var(--link-color));color:#24130d;font-size:24px;box-shadow:0 5px 0 color-mix(in srgb,var(--link-color) 48%,#542015),0 9px 18px #0007}
+.link-hub-copy{display:grid;gap:5px;min-width:0}.link-hub-copy strong{font-size:14px;color:#fff4df}.link-hub-copy small{overflow-wrap:anywhere;color:#c7bdc0;font-size:10px;line-height:1.45}
+.link-hub-arrow{margin-left:auto;color:var(--link-color);font-size:20px}
+.link-instagram{--link-color:#ff83bd;--link-glow:#ff3e9c40}.link-telegram{--link-color:#65ceff;--link-glow:#27baff40}.link-channel{--link-color:#68e8b7;--link-glow:#32dfa040}.link-bot{--link-color:#ffd078;--link-glow:#ff9b3240}.link-jarvis{--link-color:#ff8060;--link-glow:#ff452d40}.link-dashboard{--link-color:#ffc078}.link-music{--link-color:#f5d58b}.link-trending{--link-color:#ff9c69}
+.link-hub-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;padding:16px;border:1px solid #ff9b3240;border-radius:17px;background:#ffffff07}
+.link-hub-actions>span{display:flex;align-items:center;gap:8px;margin-right:auto;color:#ffca83;font:800 9px ui-monospace,monospace;letter-spacing:1.1px}
+.link-hub-actions>span i{width:7px;height:7px;border-radius:50%;background:#65e6a2;box-shadow:0 0 10px #65e6a2}
+.link-hub-actions button{min-height:40px;padding:0 14px;border:1px solid #ffb45c!important;border-radius:11px!important;background:linear-gradient(135deg,#ffbd63,#e94b2e)!important;color:#210d07!important;font-size:10px;font-weight:900}
+.link-hub-actions em{flex-basis:100%;color:#83e6b1;font-size:11px;font-style:normal;min-height:14px}
+@media(max-width:760px){.link-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.link-hub-card{min-height:88px;padding:13px;gap:10px}.link-hub-icon{flex-basis:40px;width:40px;height:40px;font-size:21px}.link-hub-copy strong{font-size:12px}.link-hub-copy small{font-size:9px}.link-hub-actions{align-items:stretch}.link-hub-actions>span{flex-basis:100%;margin:0}.link-hub-actions button{flex:1 1 100%;min-height:43px}}
+@media(max-width:390px){.link-hub-grid{grid-template-columns:1fr}.link-hub-card{min-height:76px}}
+@media(prefers-reduced-motion:reduce){.link-hub-card{transition:none}}
+</style>
 </head>
 <body>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
 
-<header><div class="shell" style="display:flex;align-items:center;justify-content:space-between"><a class="logo" href="#home">MR. PERFECT <b>YADAV</b></a><button class="menu" id="menu" aria-label="Open menu">☰</button><nav id="nav"><a class="active" href="#home">Home</a><a href="./dashboard.html">Master AI Dashboard</a><a href="#about">Introduction</a><a href="#social">Social Pages</a><a href="#music">Music Bot</a><a href="jarvis.html">JARVIS AI</a><a href="music.html">Music Player</a><a href="trending.html">Trending Songs</a></nav></div></header>
+<header><div class="shell" style="display:flex;align-items:center;justify-content:space-between"><a class="logo" href="#home">MR. PERFECT <b>YADAV</b></a><button class="menu" id="menu" aria-label="Open menu">☰</button><nav id="nav"><a class="active" href="#home">Home</a><a href="#all-links">All Links</a><a href="./dashboard.html">Master AI Dashboard</a><a href="#about">Introduction</a><a href="#social">Social Pages</a><a href="#music">Music Bot</a><a href="jarvis.html">JARVIS AI</a><a href="music.html">Music Player</a><a href="trending.html">Trending Songs</a></nav></div></header>
 <main class="shell">
 <section class="hero" id="home">
 <div><div class="eyebrow">Welcome to my official space</div><h1>MR. PERFECT<br><span>YADAV.</span></h1><p class="lead">राधे राधे! स्वागत है मेरी आधिकारिक वेबसाइट पर। यहाँ आप मेरे बारे में जान सकते हैं, मेरे सोशल मीडिया पेज से जुड़ सकते हैं और मेरे Music Bot का आनंद ले सकते हैं।</p><div class="actions"><a class="btn gold" href="#about">मेरे बारे में जानें ↗</a><a class="btn" href="#social">मेरे सोशल पेज</a></div><div class="hero-tags"><span><i></i> PERSONAL WEBSITE</span><span>✦ AI ASSISTANT</span><span>♫ MUSIC & COMMUNITY</span></div></div>
@@ -653,6 +672,22 @@ footer{padding:34px 0 46px}
 </section>
 
 <section class="quick-strip" aria-label="Website highlights"><div><strong>01</strong><span>OFFICIAL PROFILE</span></div><div><strong>02</strong><span>JARVIS AI EXPERIENCE</span></div><div><strong>03</strong><span>MUSIC & COMMUNITY</span></div></section>
+
+<section class="content" id="all-links" aria-labelledby="all-links-title">
+ <div class="section-head"><div><div class="eyebrow">One official page • Every important destination</div><h2 id="all-links-title">मेरे सभी जरूरी लिंक</h2></div><p>मेरी वेबसाइट, सोशल मीडिया, JARVIS और म्यूज़िक सेवाएँ — सब एक ही जगह। जिस लिंक पर जाना हो, बस टैप करें।</p></div>
+ <div class="link-hub-grid">
+  <a class="link-hub-card link-home" href="#home"><span class="link-hub-icon">⌂</span><span class="link-hub-copy"><strong>Official Website</strong><small>मेरा मुख्य आधिकारिक पेज</small></span><span class="link-hub-arrow">↗</span></a>
+  <a class="link-hub-card link-instagram" href="https://instagram.com/mr_perfect_yadav_07" target="_blank" rel="noopener noreferrer"><span class="link-hub-icon">◎</span><span class="link-hub-copy"><strong>Instagram</strong><small>@mr_perfect_yadav_07</small></span><span class="link-hub-arrow">↗</span></a>
+  <a class="link-hub-card link-telegram" href="https://t.me/MR_PERFECT_YADAV" target="_blank" rel="noopener noreferrer"><span class="link-hub-icon">➤</span><span class="link-hub-copy"><strong>Telegram</strong><small>@MR_PERFECT_YADAV</small></span><span class="link-hub-arrow">↗</span></a>
+  <a class="link-hub-card link-channel" href="https://t.me/RADHEY_RADHEY_07" target="_blank" rel="noopener noreferrer"><span class="link-hub-icon">✦</span><span class="link-hub-copy"><strong>Telegram Channel</strong><small>@RADHEY_RADHEY_07</small></span><span class="link-hub-arrow">↗</span></a>
+  <a class="link-hub-card link-bot" href="https://t.me/Mr_perfect_yadav_07robot" target="_blank" rel="noopener noreferrer"><span class="link-hub-icon">♫</span><span class="link-hub-copy"><strong>Music Bot</strong><small>Telegram पर म्यूज़िक सुनें</small></span><span class="link-hub-arrow">↗</span></a>
+  <a class="link-hub-card link-jarvis" href="./jarvis.html"><span class="link-hub-icon">◉</span><span class="link-hub-copy"><strong>JARVIS AI</strong><small>JARVIS इंटरफेस खोलें</small></span><span class="link-hub-arrow">↗</span></a>
+  <a class="link-hub-card link-dashboard" href="./dashboard.html"><span class="link-hub-icon">⌘</span><span class="link-hub-copy"><strong>Master Dashboard</strong><small>मेरा पर्सनल डैशबोर्ड</small></span><span class="link-hub-arrow">↗</span></a>
+  <a class="link-hub-card link-music" href="./music.html"><span class="link-hub-icon">♫</span><span class="link-hub-copy"><strong>Music Player</strong><small>वेबसाइट म्यूज़िक प्लेयर</small></span><span class="link-hub-arrow">↗</span></a>
+  <a class="link-hub-card link-trending" href="./trending.html"><span class="link-hub-icon">🔥</span><span class="link-hub-copy"><strong>Trending Songs</strong><small>नए और लोकप्रिय गाने</small></span><span class="link-hub-arrow">↗</span></a>
+ </div>
+ <div class="link-hub-actions"><span><i></i> OFFICIAL LINKS • ALL IN ONE PLACE</span><button type="button" id="copyMainLink">⧉ COPY WEBSITE LINK</button><button type="button" id="shareMainLink">↗ SHARE MY PAGE</button><em id="linkHubFeedback" role="status" aria-live="polite"></em></div>
+</section>
 
 <section class="content" id="apps"><div class="section-head"><div><div class="eyebrow">One website • All experiences</div><h2>मेरी डिजिटल दुनिया</h2></div><p>एक ही मुख्य लिंक से मेरी वेबसाइट, JARVIS AI और Music Player खोलें।</p></div><div class="social-grid">
 <a class="social" href="./index.html"><div><div class="icon">⌂</div><h3>Official Website</h3><p>मेरा परिचय, सोशल पेज और आधिकारिक लिंक।</p></div><div class="go">OPEN HOME ↗</div></a>
@@ -899,5 +934,12 @@ footer{background:linear-gradient(180deg,transparent,rgba(0,0,0,.2))}
 })();
 </script>
 
+<script id="mpy-ultimate-link-hub-script">
+(()=>{const feedback=document.getElementById('linkHubFeedback');const url=location.href.split('#')[0];
+const copy=async()=>{try{await navigator.clipboard.writeText(url);if(feedback)feedback.textContent='✓ आपकी वेबसाइट का लिंक कॉपी हो गया।'}catch(e){if(feedback)feedback.textContent='कॉपी उपलब्ध नहीं है। ब्राउज़र की अनुमति दें।'}};
+document.getElementById('copyMainLink')?.addEventListener('click',copy);
+document.getElementById('shareMainLink')?.addEventListener('click',async()=>{try{if(navigator.share){await navigator.share({title:'MR. PERFECT YADAV — Official Links',text:'मेरे सभी official links एक ही जगह।',url});if(feedback)feedback.textContent='Share विकल्प खुल गया।'}else{await copy()}}catch(e){if(e.name!=='AbortError'&&feedback)feedback.textContent='शेयर नहीं हो पाया। Copy Link बटन इस्तेमाल करें।'}});
+})();
+</script>
 </body>
 </html>
