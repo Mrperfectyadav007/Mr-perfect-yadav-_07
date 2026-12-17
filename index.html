@@ -1081,5 +1081,40 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
 })();
 </script>
 
+
+<!-- APPLE x BRUNO SIMON INSPIRED PREMIUM 3D FINISH -->
+<style id="mpy-premium-3d-v5">
+:root{--ice:rgba(255,232,195,.72);--glass:rgba(255,255,255,.055)}
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:5% -4% 0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 72% 44%,rgba(255,145,65,.10),transparent 43%),radial-gradient(ellipse at 16% 22%,rgba(255,214,155,.055),transparent 42%);filter:blur(12px)}
+.hero .visual{transform-style:preserve-3d}
+.profile-frame{transform-style:preserve-3d;filter:drop-shadow(0 30px 35px rgba(0,0,0,.35))}
+.profile-photo{position:relative;z-index:2;transform:translateZ(38px);border-width:3px;outline:1px solid rgba(255,231,187,.28);outline-offset:7px}
+.profile-frame:after{content:"";position:absolute;z-index:0;bottom:40px;width:76%;height:24px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,150,64,.42),rgba(0,0,0,.2) 48%,transparent 72%);filter:blur(12px);transform:rotateX(72deg) translateZ(-30px)}
+.profile-name{position:relative;z-index:3;letter-spacing:2px}
+.holo-field{transform-style:preserve-3d}
+.holo-ring{backface-visibility:visible}
+.orbit{border-color:rgba(255,209,138,.48);background:linear-gradient(135deg,rgba(35,25,18,.9),rgba(10,10,13,.78));backdrop-filter:blur(18px);box-shadow:0 12px 36px #0008,inset 0 1px #ffffff20}
+.card,.social,.music,.link-hub-card{isolation:isolate;overflow:hidden}
+.card:before,.social:before,.music:before,.link-hub-card:before{background:radial-gradient(260px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(255,211,140,.13),transparent 68%),linear-gradient(135deg,rgba(255,255,255,.09),transparent 38%,transparent 72%,rgba(255,174,87,.06))}
+.social,.card,.music,.link-hub-card{border-color:rgba(255,220,170,.18);box-shadow:0 18px 48px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.08)}
+.social:hover,.card:hover,.link-hub-card:hover{border-color:rgba(255,204,133,.58)}
+section.content .section-head h2{background:linear-gradient(110deg,#fff4dc 0%,#e8bd72 48%,#fff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+header{border-bottom-color:rgba(255,210,151,.16)}
+nav a{transition:color .25s,background .25s,transform .25s}
+nav a:hover{transform:translateY(-2px)}
+.btn{backdrop-filter:blur(12px)}
+.btn:not(.gold){background:rgba(255,255,255,.045);border-color:rgba(255,226,184,.24)}
+#mpy-scroll-progress{height:2px}
+@media(min-width:761px){.hero{min-height:720px}.visual{min-height:500px}.profile-photo{width:min(350px,31vw)}}
+@media(max-width:760px){.hero:before{inset:0 -8%}.profile-frame:after{bottom:35px}.profile-photo{transform:none}.orbit{backdrop-filter:blur(10px)}}
+@media(prefers-reduced-motion:reduce){.profile-frame,.profile-photo{transform:none!important}}
+</style>
+<script id="mpy-premium-3d-v5-script">
+(()=>{const cards=document.querySelectorAll('.card,.social,.music,.link-hub-card');if(!cards.length||matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+cards.forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--spot-x',((e.clientX-r.left)/r.width*100)+'%');el.style.setProperty('--spot-y',((e.clientY-r.top)/r.height*100)+'%');},{passive:true});el.addEventListener('pointerleave',()=>{el.style.removeProperty('--spot-x');el.style.removeProperty('--spot-y');});});
+})();
+</script>
+
 </body>
 </html>
