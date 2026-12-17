@@ -1042,5 +1042,44 @@ update();setInterval(update,1000);
  if(!reduce)raf=requestAnimationFrame(draw);
 })();
 </script>
+
+
+<!-- LIVE PREMIUM INTERACTION LAYER -->
+<style id="mpy-live-premium-v4">
+#mpy-live-glow{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.65;background:radial-gradient(480px circle at var(--mx,50%) var(--my,35%),rgba(255,139,54,.105),transparent 62%);transition:opacity .3s}
+.hero .visual{filter:drop-shadow(0 22px 45px rgba(255,111,43,.12))}
+.hero .halo{border-color:rgba(255,190,104,.58);box-shadow:0 0 0 1px #ff8b3022,0 0 45px #ff7a3022,0 0 110px #ff9b3b18,inset 0 0 55px #ff9b3b18}
+.hero .halo:after{border-color:#ff9b3b66;box-shadow:0 0 20px #ff8b3033}
+.card,.social,.music{transform-style:preserve-3d;will-change:transform}
+.social .go{transition:letter-spacing .25s,filter .25s}
+.social:hover .go{letter-spacing:1.7px;filter:drop-shadow(0 0 8px currentColor)}
+.btn.gold{background-size:180% 100%;background-image:linear-gradient(110deg,#c98b3e,#ffe3a3 45%,#d99b4c 75%);transition:background-position .45s,transform .25s,box-shadow .25s}
+.btn.gold:hover{background-position:100% 0;box-shadow:0 0 28px #ffb65a44,0 12px 30px #0008}
+header{background:rgba(8,8,11,.78);backdrop-filter:blur(22px) saturate(150%)}
+header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#ff8e3b88,#ffe0a366,transparent)}
+@media(max-width:760px){#mpy-live-glow{opacity:.35}.hero .halo{box-shadow:0 0 38px #ff9b3b22,inset 0 0 45px #ff9b3b14}}
+@media(prefers-reduced-motion:reduce){.card,.social,.music{will-change:auto}}
+</style>
+<div id="mpy-live-glow" aria-hidden="true"></div>
+<script id="mpy-live-premium-v4-script">
+(()=> {
+ const glow=document.getElementById('mpy-live-glow');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!glow||reduced||matchMedia('(pointer:coarse)').matches)return;
+ let queued=false,x=innerWidth/2,y=innerHeight/3;
+ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!queued){queued=true;requestAnimationFrame(()=>{glow.style.setProperty('--mx',x+'px');glow.style.setProperty('--my',y+'px');queued=false;});}},{passive:true});
+ const visual=document.querySelector('.hero .visual');
+ const halo=document.querySelector('.hero .halo');
+ if(visual&&halo){
+  visual.addEventListener('pointermove',e=>{const r=visual.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;halo.style.transform='rotateX('+(-py*7)+'deg) rotateY('+(px*9)+'deg) translateZ(8px)';},{passive:true});
+  visual.addEventListener('pointerleave',()=>halo.style.transform='');
+ }
+ document.querySelectorAll('.social,.card,.music').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(900px) rotateX('+(-py*3.5)+'deg) rotateY('+(px*4)+'deg) translateY(-3px)';},{passive:true});
+  el.addEventListener('pointerleave',()=>el.style.transform='');
+ });
+})();
+</script>
+
 </body>
 </html>
