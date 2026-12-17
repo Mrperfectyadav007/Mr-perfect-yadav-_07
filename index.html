@@ -711,7 +711,7 @@ footer{padding:34px 0 46px}
  <button type="button" id="mpy-home-search-btn">खोजें ↗</button>
  <p id="mpy-home-search-status" role="status" aria-live="polite"></p>
 </div><div class="hero-tags"><span><i></i> PERSONAL WEBSITE</span><span>✦ AI ASSISTANT</span><span>♫ MUSIC & COMMUNITY</span></div></div>
-<div class="visual"><div class="holo-field" aria-hidden="true"><i class="holo-ring ring-a"></i><i class="holo-ring ring-b"></i><i class="holo-ring ring-c"></i><i class="holo-scan"></i><span class="holo-data data-a">SYSTEM ONLINE</span><span class="holo-data data-b">MR • PERFECT • YADAV</span><span class="holo-data data-c">HOLOGRAPHIC INTERFACE</span></div><div class="profile-frame"><img class="profile-photo" src="./dp.jpg" alt="MR. PERFECT YADAV profile photo"><div class="profile-name">MR. PERFECT YADAV</div></div><div class="orbit">✦ PERSONAL • OFFICIAL</div></div>
+<div class="visual mpy-live-3d-scene"><div class="mpy-orbital-core" aria-hidden="true"><div class="mpy-globe"><i></i><i></i><i></i><i></i><b></b></div><span class="mpy-orbit-line orbit-one"></span><span class="mpy-orbit-line orbit-two"></span><span class="mpy-orbit-line orbit-three"></span><span class="mpy-orbital-cross"></span></div><div class="holo-field" aria-hidden="true"><i class="holo-ring ring-a"></i><i class="holo-ring ring-b"></i><i class="holo-ring ring-c"></i><i class="holo-scan"></i><span class="holo-data data-a">SYSTEM ONLINE</span><span class="holo-data data-b">MR • PERFECT • YADAV</span><span class="holo-data data-c">HOLOGRAPHIC INTERFACE</span></div><div class="profile-frame"><img class="profile-photo" src="./dp.jpg" alt="MR. PERFECT YADAV profile photo"><div class="profile-name">MR. PERFECT YADAV</div></div><div class="orbit">✦ PERSONAL • OFFICIAL</div></div>
 </section>
 
 <section class="quick-strip" aria-label="Website highlights"><div><strong>01</strong><span>OFFICIAL PROFILE</span></div><div><strong>02</strong><span>JARVIS AI EXPERIENCE</span></div><div><strong>03</strong><span>MUSIC & COMMUNITY</span></div></section>
@@ -1134,6 +1134,42 @@ nav a:hover{transform:translateY(-2px)}
 <script id="mpy-premium-3d-v5-script">
 (()=>{const cards=document.querySelectorAll('.card,.social,.music,.link-hub-card');if(!cards.length||matchMedia('(pointer:coarse)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 cards.forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--spot-x',((e.clientX-r.left)/r.width*100)+'%');el.style.setProperty('--spot-y',((e.clientY-r.top)/r.height*100)+'%');},{passive:true});el.addEventListener('pointerleave',()=>{el.style.removeProperty('--spot-x');el.style.removeProperty('--spot-y');});});
+})();
+</script>
+
+
+<!-- LIVE 3D CYBER HOLOGRAM: animated globe, orbit paths and telemetry -->
+<style id="mpy-live-3d-scene">
+.mpy-live-3d-scene{isolation:isolate;min-height:540px}
+.mpy-orbital-core{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:1;perspective:1000px}
+.mpy-globe{position:absolute;width:min(390px,78vw);aspect-ratio:1;border-radius:50%;transform-style:preserve-3d;transform:rotateX(-17deg) rotateY(-22deg);background:radial-gradient(circle at 34% 30%,rgba(255,211,130,.19),rgba(255,100,48,.055) 34%,rgba(5,10,16,.05) 68%,transparent 72%);box-shadow:inset -22px -12px 55px #ff6b3020,0 0 70px #ff9b3b22;animation:mpyGlobeFloat 8s ease-in-out infinite}
+.mpy-globe:before,.mpy-globe:after{content:"";position:absolute;inset:8%;border:1px solid #ffb65a55;border-radius:50%;transform:rotateY(68deg);box-shadow:0 0 18px #ff9b3b22}
+.mpy-globe:after{inset:0;border-color:#55f5bd55;transform:rotateX(72deg);border-style:dashed;animation:mpyGlobeSpin 18s linear infinite}
+.mpy-globe i{position:absolute;inset:10% 24%;border:1px solid #ff9b3b4d;border-radius:50%;transform:rotateY(55deg)}
+.mpy-globe i:nth-child(2){transform:rotateY(-55deg)}
+.mpy-globe i:nth-child(3){inset:24% 8%;transform:rotateX(65deg)}
+.mpy-globe i:nth-child(4){inset:24% 8%;transform:rotateX(-65deg)}
+.mpy-globe b{position:absolute;inset:49% 5%;height:1px;background:linear-gradient(90deg,transparent,#ffb45a,transparent);box-shadow:0 0 15px #ff9b3b}
+.mpy-orbit-line{position:absolute;width:min(470px,94vw);height:min(150px,30vw);border:1px solid #ffb65a65;border-radius:50%;box-shadow:0 0 18px #ff8b3022;transform:rotate(-24deg) rotateX(62deg);animation:mpyOrbit 12s linear infinite}
+.mpy-orbit-line.orbit-two{width:min(420px,86vw);height:min(205px,42vw);border-color:#54e7bd65;transform:rotate(52deg) rotateX(67deg);animation-duration:16s;animation-direction:reverse}
+.mpy-orbit-line.orbit-three{width:min(500px,98vw);height:min(105px,23vw);border-color:#ff613f55;transform:rotate(8deg) rotateX(72deg);animation-duration:20s}
+.mpy-orbital-cross{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffe0a3;box-shadow:0 0 8px 3px #ff9b3b,0 0 30px 8px #ff6b30;transform:translate(155px,-115px);animation:mpySatellite 7s linear infinite}
+.mpy-live-3d-scene .profile-frame{z-index:3}
+.mpy-live-3d-scene .holo-field{z-index:2;opacity:.8}
+@keyframes mpyGlobeFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -10px;rotate:2deg}}
+@keyframes mpyGlobeSpin{to{transform:rotateX(72deg) rotate(360deg)}}
+@keyframes mpyOrbit{to{filter:hue-rotate(24deg);rotate:360deg}}
+@keyframes mpySatellite{to{transform:translate(-155px,115px)}}
+@media(max-width:760px){.mpy-live-3d-scene{min-height:365px}.mpy-globe{width:275px}.mpy-orbit-line{opacity:.75}.mpy-orbital-cross{transform:translate(110px,-85px)}}
+@media(prefers-reduced-motion:reduce){.mpy-globe,.mpy-orbit-line,.mpy-orbital-cross{animation:none!important}}
+</style>
+<script id="mpy-live-telemetry">
+(()=>{const labels=document.querySelectorAll('.holo-data');if(!labels.length)return;
+const start=Date.now();const update=()=>{const elapsed=Math.floor((Date.now()-start)/1000);const a=document.querySelector('.data-a'),b=document.querySelector('.data-b'),c=document.querySelector('.data-c');
+if(a)a.textContent='SYSTEM ONLINE • '+new Date().toLocaleTimeString('en-IN',{hour12:false});
+if(b)b.textContent='NETWORK NODES • '+(128+(elapsed%37))+' ACTIVE';
+if(c)c.textContent='3D HOLOGRAM • '+(98+(elapsed%3))+'%';};
+update();setInterval(update,1000);
 })();
 </script>
 
