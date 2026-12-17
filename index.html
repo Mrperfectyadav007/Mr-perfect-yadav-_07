@@ -666,8 +666,17 @@ footer{padding:34px 0 46px}
 #social .social .icon.brand-icon{display:grid!important;place-items:center!important;width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;padding:12px!important;background:#fff!important;border:1px solid #ffffffcc!important;border-radius:17px!important;overflow:hidden!important;}
 #social .social .icon.brand-icon img{display:block!important;width:38px!important;height:38px!important;max-width:38px!important;max-height:38px!important;object-fit:contain!important;opacity:1!important;visibility:visible!important;filter:none!important;}
 #social .social .icon.brand-icon img[src$="/x.svg"]{width:34px!important;height:34px!important;}
-</style>\n</head>
+</style>\n<style id="mpy-live-cyber-3d-style">
+#mpy-cyber-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.58;mix-blend-mode:screen}
+.mpy-cyber-vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 25%,rgba(3,5,8,.42) 100%),linear-gradient(180deg,rgba(255,115,35,.025),transparent 28%,rgba(22,255,160,.025))}
+.mpy-cyber-hud{position:fixed;z-index:2;pointer-events:none;right:18px;bottom:16px;padding:9px 12px;border:1px solid #ff9b4250;border-radius:8px;background:rgba(8,10,12,.58);backdrop-filter:blur(10px);font:700 9px/1.6 'DM Sans',sans-serif;letter-spacing:1.5px;color:#ffbd76;text-shadow:0 0 12px #ff7b2b80;box-shadow:0 0 25px #ff6a0015}
+.mpy-cyber-hud b{color:#7bffbd}
+@media(max-width:760px){#mpy-cyber-bg{opacity:.34}.mpy-cyber-hud{right:9px;bottom:9px;font-size:8px;opacity:.75}}
+@media(prefers-reduced-motion:reduce){#mpy-cyber-bg{display:none}.mpy-cyber-hud{display:none}}
+</style>
+</head>
 <body>
+<canvas id="mpy-cyber-bg" aria-hidden="true"></canvas><div class="mpy-cyber-vignette" aria-hidden="true"></div><div class="mpy-cyber-hud" aria-hidden="true"><b>● LIVE</b> &nbsp; CYBER GRID<br>NETWORK VISUALIZER / 3D</div>
 <div class="hud-frame" aria-hidden="true"></div><div class="hud-readout" aria-hidden="true"><b>MR. PERFECT YADAV</b> · SYSTEM ONLINE<br>JARVIS INTERFACE / HOLOGRAPHIC DISPLAY</div>
 
 <header><div class="shell" style="display:flex;align-items:center;justify-content:space-between"><a class="logo" href="#home">MR. PERFECT <b>YADAV</b></a><button class="menu" id="menu" aria-label="Open menu">☰</button><nav id="nav"><a class="active" href="#home">Home</a><a href="#all-links">All Links</a><a href="./dashboard.html">Master AI Dashboard</a><a href="#about">Introduction</a><a href="#social">Social Pages</a><a href="#music">Music Bot</a><a href="jarvis.html">JARVIS AI</a><a href="music.html">Music Player</a><a href="trending.html">Trending Songs</a></nav></div></header>
@@ -1000,5 +1009,38 @@ update();setInterval(update,1000);
 })();
 </script>
 
+
+<script id="mpy-live-cyber-3d">
+(()=> {
+ const canvas=document.getElementById('mpy-cyber-bg');if(!canvas)return;
+ const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let w=0,h=0,dpr=1,drops=[],tick=0,raf=0,last=0;
+ const chars='01アイウエオカキクケコ<>/{}[]$#*+-=';
+ const rand=(a,b)=>Math.random()*(b-a)+a;
+ function resize(){dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const step=w<700?25:31;drops=Array.from({length:Math.ceil(w/step)},()=>rand(-h/step,0));}
+ function line(x1,y1,x2,y2,color){ctx.strokeStyle=color;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+ function draw(now){
+  if(document.hidden){raf=0;return}if(now-last<32){raf=requestAnimationFrame(draw);return}last=now;tick+=.012;ctx.clearRect(0,0,w,h);
+  const step=w<700?25:31;ctx.font=(w<700?10:11)+'px monospace';
+  for(let i=0;i<drops.length;i++){const x=i*step,y=drops[i]*step;ctx.fillStyle=Math.random()>.94?'rgba(255,177,92,.88)':'rgba(92,255,174,.47)';ctx.fillText(chars[(Math.random()*chars.length)|0],x,y);if(y>h&&Math.random()>.975)drops[i]=rand(-22,-2);else drops[i]+=.42+Math.random()*.28;}
+  const horizon=h*.62;
+  for(let i=0;i<13;i++){const t=i/13,yy=horizon+(h-horizon)*t*t;line(0,yy,w,yy,'rgba(255,151,65,'+(.025+t*.065)+')');}
+  for(let i=-12;i<=12;i++)line(w/2,horizon,w/2+i*w/11,h,'rgba(255,151,65,.055)');
+  const cx=w*(w<700?.78:.79),cy=h*.31,r=Math.min(w,h)*(w<700?.17:.205),rot=tick*.42;
+  const project=(a,lat)=>{const x=Math.cos(lat)*Math.cos(a+rot),z=Math.cos(lat)*Math.sin(a+rot),y=Math.sin(lat),perspective=2.7/(2.7+z*.55);return{x:cx+x*r*perspective,y:cy+y*r*perspective,z};};
+  ctx.save();ctx.shadowBlur=12;ctx.shadowColor='#ff963d';
+  for(let lat=-1.05;lat<=1.06;lat+=.35){ctx.beginPath();for(let k=0;k<=90;k++){const p=project(k/90*Math.PI*2,lat);if(k===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}ctx.strokeStyle='rgba(255,161,77,.24)';ctx.stroke();}
+  for(let lon=0;lon<Math.PI;lon+=Math.PI/8){ctx.beginPath();for(let k=0;k<=70;k++){const p=project(lon,k/70*Math.PI-Math.PI/2);if(k===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}ctx.strokeStyle='rgba(91,255,177,.20)';ctx.stroke();}
+  const nodes=[];for(let i=0;i<22;i++){const p=project(i/22*Math.PI*2,Math.sin(i*2.4)*.82);nodes.push(p);}
+  nodes.forEach((p,i)=>{const q=nodes[(i+1)%nodes.length];if(p.z>-.35&&q.z>-.35)line(p.x,p.y,q.x,q.y,'rgba(255,178,98,.28)');if(p.z>-.2){ctx.fillStyle='#ffc078';ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,Math.PI*2);ctx.fill();}});
+  ctx.restore();
+  const scan=(tick*85)%(h+100)-50,grad=ctx.createLinearGradient(0,scan-28,0,scan+28);grad.addColorStop(0,'rgba(255,119,48,0)');grad.addColorStop(.5,'rgba(255,119,48,.055)');grad.addColorStop(1,'rgba(255,119,48,0)');ctx.fillStyle=grad;ctx.fillRect(0,scan-28,w,56);
+  raf=requestAnimationFrame(draw);
+ }
+ resize();addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf){last=0;raf=requestAnimationFrame(draw);}});
+ if(!reduce)raf=requestAnimationFrame(draw);
+})();
+</script>
 </body>
 </html>
