@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mrperfectyadav007.github.io/Mr-perfect-yadav-_07/sitemap.xml
